@@ -1,0 +1,38 @@
+{
+  "datos": {
+    "big5_n_crudo": 19719,
+    "big5_columnas": 57,
+    "sapa_n_crudo": 23679,
+    "sapa_items_totales": 696,
+    "n_items": 50,
+    "n_inversos": 18,
+    "claves_coinciden": true
+  },
+  "limpieza": {
+    "big5": {
+      "n_crudo": 19719,
+      "con_faltantes": 1,
+      "sin_variacion": 26,
+      "n_final": 19692,
+      "edad_mediana": 22.0,
+      "edad_q1": 18.0,
+      "edad_q3": 31.0,
+      "pct_mujeres": 0.6091620907057149,
+      "pct_hombres": 0.38580435224730525,
+      "pct_ee_uu": 0.444038188096689,
+      "n_paises": 158,
+      "pct_ingles_nativo": 0.6279199674994922
+    },
+    "sapa": {
+      "n_crudo": 23679,
+      "n_final": 23030,
+      "items_por_persona_mediana": 6.0,
+      "respuestas_por_item_min": 2492,
+      "respuestas_por_item_max": 4456,
+      "n_por_par_min": 289,
+      "n_por_par_mediana": 555.0,
+      "n_por_par_max": 961,
+      "pct_faltante": 0.8582257924446374
+    }
+  }
+}

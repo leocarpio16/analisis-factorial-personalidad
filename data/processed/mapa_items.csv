@@ -1,0 +1,51 @@
+codigo,q_sapa,escala_sapa,signo_sapa,texto_sapa,rasgo,inverso,texto_en,texto_es
+E1,q_262,IPIP50Extra,1,Am the life of the party.,Extraversión,False,I am the life of the party.,Soy el alma de la fiesta.
+E2,q_712,IPIP50Extra,-1,Don't talk a lot.,Extraversión,True,I don't talk a lot.,No hablo mucho.
+E3,q_819,IPIP50Extra,1,Feel comfortable around people.,Extraversión,False,I feel comfortable around people.,Me siento cómodo con la gente.
+E4,q_1180,IPIP50Extra,-1,Keep in the background.,Extraversión,True,I keep in the background.,Me mantengo en segundo plano.
+E5,q_1742,IPIP50Extra,1,Start conversations.,Extraversión,False,I start conversations.,Inicio conversaciones.
+E6,q_1114,IPIP50Extra,-1,Have little to say.,Extraversión,True,I have little to say.,Tengo poco que decir.
+E7,q_1803,IPIP50Extra,1,Talk to a lot of different people at parties.,Extraversión,False,I talk to a lot of different people at parties.,Hablo con mucha gente distinta en las fiestas.
+E8,q_690,IPIP50Extra,-1,Don't like to draw attention to myself.,Extraversión,True,I don't like to draw attention to myself.,No me gusta llamar la atención.
+E9,q_698,IPIP50Extra,1,Don't mind being the center of attention.,Extraversión,False,I don't mind being the center of attention.,No me molesta ser el centro de atención.
+E10,q_241,IPIP50Extra,-1,Am quiet around strangers.,Extraversión,True,I am quiet around strangers.,Soy callado con los desconocidos.
+N1,q_986,IPIP50EmoSt,-1,Get stressed out easily.,Neuroticismo,False,I get stressed out easily.,Me estreso con facilidad.
+N2,q_248,IPIP50EmoSt,1,Am relaxed most of the time.,Neuroticismo,True,I am relaxed most of the time.,Estoy relajado la mayor parte del tiempo.
+N3,q_1989,IPIP50EmoSt,-1,Worry about things.,Neuroticismo,False,I worry about things.,Me preocupo por las cosas.
+N4,q_1677,IPIP50EmoSt,1,Seldom feel blue.,Neuroticismo,True,I seldom feel blue.,Rara vez me siento triste.
+N5,q_108,IPIP50EmoSt,-1,Am easily disturbed.,Neuroticismo,False,I am easily disturbed.,Me altero con facilidad.
+N6,q_995,IPIP50EmoSt,-1,Get upset easily.,Neuroticismo,False,I get upset easily.,Me molesto con facilidad.
+N7,q_497,IPIP50EmoSt,-1,Change my mood a lot.,Neuroticismo,False,I change my mood a lot.,Cambio mucho de humor.
+N8,q_1099,IPIP50EmoSt,-1,Have frequent mood swings.,Neuroticismo,False,I have frequent mood swings.,Tengo cambios de ánimo frecuentes.
+N9,q_974,IPIP50EmoSt,-1,Get irritated easily.,Neuroticismo,False,I get irritated easily.,Me irrito con facilidad.
+N10,q_1479,IPIP50EmoSt,-1,Often feel blue.,Neuroticismo,False,I often feel blue.,A menudo me siento triste.
+A1,q_838,IPIP50Agree,-1,Feel little concern for others.,Amabilidad,True,I feel little concern for others.,Me preocupan poco los demás.
+A2,q_150,IPIP50Agree,1,Am interested in people.,Amabilidad,False,I am interested in people.,Me interesa la gente.
+A3,q_1163,IPIP50Agree,-1,Insult people.,Amabilidad,True,I insult people.,Insulto a la gente.
+A4,q_1763,IPIP50Agree,1,Sympathize with others' feelings.,Amabilidad,False,I sympathize with others' feelings.,Me identifico con lo que sienten los demás.
+A5,q_195,IPIP50Agree,-1,Am not interested in other people's problems.,Amabilidad,True,I am not interested in other people's problems.,No me interesan los problemas de otros.
+A6,q_1053,IPIP50Agree,1,Have a soft heart.,Amabilidad,False,I have a soft heart.,Tengo un corazón blando.
+A7,q_200,IPIP50Agree,-1,Am not really interested in others.,Amabilidad,True,I am not really interested in others.,En realidad no me interesan los demás.
+A8,q_1792,IPIP50Agree,1,Take time out for others.,Amabilidad,False,I take time out for others.,Me doy tiempo para los demás.
+A9,q_844,IPIP50Agree,1,Feel others' emotions.,Amabilidad,False,I feel others' emotions.,Siento las emociones de los demás.
+A10,q_1419,IPIP50Agree,1,Make people feel at ease.,Amabilidad,False,I make people feel at ease.,Hago que la gente se sienta a gusto.
+C1,q_76,IPIP50Consc,1,Am always prepared.,Responsabilidad,False,I am always prepared.,Siempre estoy preparado.
+C2,q_1255,IPIP50Consc,-1,Leave my belongings around.,Responsabilidad,True,I leave my belongings around.,Dejo mis cosas tiradas.
+C3,q_1507,IPIP50Consc,1,Pay attention to details.,Responsabilidad,False,I pay attention to details.,Pongo atención a los detalles.
+C4,q_1397,IPIP50Consc,-1,Make a mess of things.,Responsabilidad,True,I make a mess of things.,Hago un desastre de las cosas.
+C5,q_962,IPIP50Consc,1,Get chores done right away.,Responsabilidad,False,I get chores done right away.,Hago mis pendientes de inmediato.
+C6,q_1483,IPIP50Consc,-1,[Forget to put things back].,Responsabilidad,True,I often forget to put things back in their proper place.,Suelo olvidar regresar las cosas a su lugar.
+C7,q_1290,IPIP50Consc,1,Like order.,Responsabilidad,False,I like order.,Me gusta el orden.
+C8,q_1696,IPIP50Consc,-1,Shirk my duties.,Responsabilidad,True,I shirk my duties.,Evado mis responsabilidades.
+C9,q_931,IPIP50Consc,1,Follow a schedule.,Responsabilidad,False,I follow a schedule.,Sigo un horario.
+C10,q_124,IPIP50Consc,1,Am exacting in my work.,Responsabilidad,False,I am exacting in my work.,Soy exigente en mi trabajo.
+O1,q_1050,IPIP50Intel,1,Have a rich vocabulary.,Apertura,False,I have a rich vocabulary.,Tengo un vocabulario amplio.
+O2,q_1088,IPIP50Intel,-1,Have difficulty understanding abstract ideas.,Apertura,True,I have difficulty understanding abstract ideas.,Me cuesta entender ideas abstractas.
+O3,q_1058,IPIP50Intel,1,Have a vivid imagination.,Apertura,False,I have a vivid imagination.,Tengo una imaginación viva.
+O4,q_194,IPIP50Intel,-1,Am not interested in abstract ideas.,Apertura,True,I am not interested in abstract ideas.,No me interesan las ideas abstractas.
+O5,q_1090,IPIP50Intel,1,Have excellent ideas.,Apertura,False,I have excellent ideas.,Tengo ideas excelentes.
+O6,q_609,IPIP50Intel,-1,Do not have a good imagination.,Apertura,True,I do not have a good imagination.,No tengo buena imaginación.
+O7,q_240,IPIP50Intel,1,Am quick to understand things.,Apertura,False,I am quick to understand things.,Entiendo las cosas rápido.
+O8,q_1893,IPIP50Intel,1,Use difficult words.,Apertura,False,I use difficult words.,Uso palabras difíciles.
+O9,q_1738,IPIP50Intel,1,Spend time reflecting on things.,Apertura,False,I spend time reflecting on things.,Dedico tiempo a reflexionar.
+O10,q_128,IPIP50Intel,1,Am full of ideas.,Apertura,False,I am full of ideas.,Estoy lleno de ideas.

@@ -52,3 +52,18 @@ def test_base_real():
         cols = [c for c in ITEMS_BIG5 if c.startswith(rasgo)]
         sub = r.loc[cols, cols].to_numpy()
         assert (sub[np.triu_indices(len(cols), 1)] > 0).mean() > 0.9, rasgo
+
+
+SAPA_LIMPIO = DATOS_PROCESADOS / "sapa_limpio.csv"
+
+
+@pytest.mark.skipif(not SAPA_LIMPIO.exists(), reason="todavía no hay base limpia de SAPA")
+def test_sapa_real():
+    df = pd.read_csv(SAPA_LIMPIO)
+    assert df[ITEMS_BIG5].stack().dropna().between(1, 6).all()
+    # Con neuroticismo alineado, los ítems de cada rasgo correlacionan positivamente entre sí.
+    r = correlaciones(df, ITEMS_BIG5)
+    for rasgo in "ENACO":
+        cols = [c for c in ITEMS_BIG5 if c.startswith(rasgo)]
+        sub = r.loc[cols, cols].to_numpy()
+        assert (sub[np.triu_indices(len(cols), 1)] > 0).mean() > 0.9, rasgo
