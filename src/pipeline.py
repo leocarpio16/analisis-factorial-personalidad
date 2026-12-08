@@ -118,7 +118,67 @@ def bloque2():
     print(f"SAPA: {s0} -> {len(s)}; n por par {fuera.min()}–{fuera.max()} (mediana {np.median(fuera):.0f})")
 
 
-BLOQUES = {"1": bloque1, "2": bloque2}
+def bloque3():
+    """Supuestos: matriz de correlaciones, KMO y Bartlett (BIG5)."""
+    from src import graficas
+    from src.limpieza import correlaciones
+    from src.supuestos import bartlett, etiqueta_kmo, kmo
+
+    b = pd.read_csv(BIG5_LIMPIO)
+    r = correlaciones(b, ITEMS_BIG5)
+    r.to_csv(DATOS_PROCESADOS / "r_big5.csv")
+    m = r.to_numpy()
+    k, msa = kmo(m)
+    chi2, gl, p = bartlett(m, len(b))
+
+    tri = m[np.triu_indices(50, 1)]
+    mismo = np.array([[a[0] == c[0] for c in ITEMS_BIG5] for a in ITEMS_BIG5])[np.triu_indices(50, 1)]
+    msa_s = pd.Series(msa, index=ITEMS_BIG5)
+    resultados.guardar("supuestos_big5", {
+        "kmo": k, "kmo_etiqueta": etiqueta_kmo(k),
+        "msa_min": float(msa.min()), "msa_min_item": msa_s.idxmin(), "msa_max": float(msa.max()),
+        "msa_por_item": msa_s.round(3).to_dict(),
+        "bartlett_chi2": chi2, "bartlett_gl": gl, "bartlett_p": p,
+        "r_media_mismo_rasgo": float(tri[mismo].mean()),
+        "r_media_distinto_rasgo": float(np.abs(tri[~mismo]).mean()),
+        "r_max": float(tri.max()), "pct_r_mayor_030": float((np.abs(tri) > 0.3).mean()),
+    })
+    graficas.correlaciones(m.copy(), k)
+    print(f"KMO = {k:.3f} ({etiqueta_kmo(k)}); MSA mínimo {msa.min():.3f} ({msa_s.idxmin()}); "
+          f"Bartlett chi2 = {chi2:,.0f}, gl = {gl}, p = {p:.2g}")
+    print(f"r media mismo rasgo = {tri[mismo].mean():.3f}; |r| media distinto rasgo = {np.abs(tri[~mismo]).mean():.3f}")
+
+
+def bloque4():
+    """Número de factores: scree plot, Kaiser y análisis paralelo (BIG5)."""
+    from src import graficas
+    from src.n_factores import cuantos_superan, kaiser, map_velicer, paralelo, reducida, valores_propios
+
+    r = pd.read_csv(DATOS_PROCESADOS / "r_big5.csv", index_col=0).to_numpy()
+    n = len(pd.read_csv(BIG5_LIMPIO, usecols=["E1"]))
+    vp = valores_propios(r)
+    vp_red = valores_propios(reducida(r))
+    azar, azar_red = paralelo(n, r.shape[0], iteraciones=100)
+    k_kaiser = kaiser(vp)
+    k_par = cuantos_superan(vp, azar)
+    k_par_fa = cuantos_superan(vp_red, azar_red)
+    k_map, promedios_map = map_velicer(r)
+    # Codo: el mayor salto relativo entre valores propios consecutivos (después del primero).
+    k_codo = int(np.argmax(vp[1:10] / vp[2:11])) + 2
+    resultados.guardar("n_factores_big5", {
+        "valores_propios": vp[:15].round(4), "valores_propios_reducida": vp_red[:15].round(4),
+        "azar_p95": azar[:15].round(4), "azar_p95_reducida": azar_red[:15].round(4),
+        "kaiser": k_kaiser, "paralelo_componentes": k_par, "paralelo_factores": k_par_fa,
+        "map": k_map, "map_promedios": promedios_map[:12].round(5), "codo": k_codo,
+        "var_explicada_5_pc": float(vp[:5].sum() / len(vp)),
+        "iteraciones": 100,
+    })
+    graficas.scree(vp, azar, {"codo del scree": k_codo, "MAP de Velicer": k_map, "paralelo": k_par, "Kaiser": k_kaiser}, 5)
+    print(f"Valores propios: {np.round(vp[:8], 2)}")
+    print(f"Kaiser: {k_kaiser}; paralelo (componentes): {k_par}; paralelo (factores, SMC): {k_par_fa}; MAP: {k_map}; codo: {k_codo}")
+
+
+BLOQUES = {"1": bloque1, "2": bloque2, "3": bloque3, "4": bloque4}
 
 if __name__ == "__main__":
     for b in sys.argv[1:] or BLOQUES:
