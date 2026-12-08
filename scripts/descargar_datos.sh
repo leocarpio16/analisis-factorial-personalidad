@@ -8,4 +8,15 @@ cd "$(dirname "$0")/../data/raw"
 unzip -o -q BIG5.zip
 
 # SAPA-Project (Condon y Revelle, 2015), Harvard Dataverse doi:10.7910/DVN/SD7SVE.
-# Las URL exactas de los archivos se completan en el bloque 1.
+# Licencia CC0 1.0. Se usan los ID de archivo de la API de Dataverse.
+DV="https://dataverse.harvard.edu/api/access/datafile"
+mkdir -p SAPA
+while read -r id nombre; do
+  [ -f "SAPA/$nombre" ] || curl -fsL -o "SAPA/$nombre" "$DV/$id"
+done <<'LISTA'
+11016302 sapaTempData696items08dec2013thru26jul2014.RData
+2690386 ItemInfo696.csv
+2690389 ItemLists.csv
+2690388 superKey696.csv
+11016301 demographic_codes.txt
+LISTA
