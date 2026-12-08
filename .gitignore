@@ -1,0 +1,25 @@
+# Entorno
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ipynb_checkpoints/
+.DS_Store
+
+# Datos (se descargan con scripts/descargar_datos.sh)
+data/raw/*
+!data/raw/.gitkeep
+data/processed/*.csv
+data/processed/*.parquet
+data/processed/*.npy
+
+# Video: renders intermedios y medios pesados
+video/media/
+video/render/
+video/audio/*.wav
+*.mp4
+!video/final/*.mp4
+
+# Typst
+documento/*.pdf
+!documento/CarpioAngeles_Proyecto_AnalisisFactorial.pdf
