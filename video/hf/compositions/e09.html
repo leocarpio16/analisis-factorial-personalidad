@@ -1,0 +1,83 @@
+<template>
+  <style>
+    #e09-svg { position: absolute; left: 0; top: 0; }
+    .e09-col { position: absolute; left: 1150px; }
+    .e09-col .af-num { font-size: 118px; }
+    .e09-col .af-mono { font-size: 28px; margin-top: 8px; }
+    #e09-a { top: 220px; }
+    #e09-b { top: 440px; }
+    #e09-bart { position: absolute; left: 1150px; top: 660px; font-size: 32px; }
+    #e09-kmo { top: 740px; }
+    #e09-kmo .af-num { font-size: 150px; }
+    #e09-mara { position: absolute; left: 1520px; top: 790px; font-size: 54px; }
+    .e09-rot { position: absolute; font-size: 28px; width: 40px; text-align: center; }
+  </style>
+
+  <div id="root" data-composition-id="e09" data-width="1920" data-height="1080" data-start="0" data-duration="33.874">
+    <div id="e09-plano" class="af-plano"></div>
+    <svg id="e09-svg" width="1920" height="1080" viewBox="0 0 1920 1080" data-layout-ignore>
+      <rect x="180" y="190" width="800" height="800" fill="#fff" opacity="0.85" />
+      <g id="e09-celdas"></g>
+      <g id="e09-bloques"></g>
+    </svg>
+    <div id="e09-rotulos"></div>
+    <div id="e09-a" class="e09-col clip" data-start="10.9" data-duration="22.974"><div id="e09-a-in"><div class="af-num">0.35</div><div class="af-mono">r promedio · mismo rasgo</div></div></div>
+    <div id="e09-b" class="e09-col clip" data-start="10.9" data-duration="22.974"><div id="e09-b-in" class="af-gris"><div class="af-num af-gris" style="color:#6f6f6f">0.09</div><div class="af-mono af-gris">r promedio · rasgos distintos</div></div></div>
+    <div id="e09-bart" class="af-mono clip" data-start="18.8" data-duration="15.074"><div id="e09-bart-in">Bartlett · χ² = 374,938 · p &lt; 0.001</div></div>
+    <div id="e09-kmo" class="e09-col clip" data-start="22.2" data-duration="11.674"><div id="e09-kmo-in"><div class="af-num">0.91</div><div class="af-mono">KMO</div></div></div>
+    <div id="e09-mara" class="af-serif clip" data-start="27.8" data-duration="6.074"><div id="e09-mara-in">maravilloso</div></div>
+    <div id="e09-kw" class="af-clave af-serif clip" data-start="22.6" data-duration="5.0"><div id="e09-kw-in">KMO</div></div>
+  </div>
+
+  <script>
+    (function () {
+      const A = AF, D = AFD, ID = "e09";
+      const F = [0, 1, 2, 3, 4, 5].map((i) => A.frase("E09", i));
+      const DUR = A.T.dur.E09;
+      const NS = "http://www.w3.org/2000/svg";
+      const X0 = 200, Y0 = 210, C = 15.2;          // 50 × 15.2 = 760 px
+      const celdas = document.getElementById("e09-celdas");
+      // Un grupo por antidiagonal (i + j) para armar la matriz punto por punto
+      const grupos = [];
+      for (let s = 0; s < 99; s++) { const g = document.createElementNS(NS, "g"); g.setAttribute("id", `e09-g${s}`); g.setAttribute("opacity", 0); celdas.append(g); grupos.push(g); }
+      for (let i = 0; i < 50; i++) for (let j = 0; j < 50; j++) {
+        if (i === j) continue;
+        const r = D.r[i][j], rad = Math.min(7.2, 1.2 + Math.abs(r) * 9);
+        const p = document.createElementNS(NS, "circle");
+        p.setAttribute("cx", X0 + j * C + C / 2); p.setAttribute("cy", Y0 + i * C + C / 2); p.setAttribute("r", rad);
+        if (r >= 0) p.setAttribute("fill", Math.abs(r) < 0.15 ? "#b5b5b5" : "#111");
+        else { p.setAttribute("fill", "none"); p.setAttribute("stroke", "#777"); p.setAttribute("stroke-width", 1.2); }
+        grupos[i + j].append(p);
+      }
+      const bl = document.getElementById("e09-bloques");
+      for (let k = 0; k < 5; k++) {
+        const r = document.createElementNS(NS, "rect");
+        Object.entries({ x: X0 + k * 10 * C, y: Y0 + k * 10 * C, width: 10 * C, height: 10 * C, fill: "none", stroke: "#111",
+          "stroke-width": 3.5, pathLength: 1, "stroke-dasharray": 1, "stroke-dashoffset": 1, id: `e09-bl${k}` }).forEach(([a, v]) => r.setAttribute(a, v));
+        bl.append(r);
+      }
+      const rot = document.getElementById("e09-rotulos");
+      "ENACO".split("").forEach((l, k) => {
+        const a = document.createElement("div"); a.className = "e09-rot af-mono"; a.textContent = l;
+        a.style.left = `${X0 + k * 10 * C + 5 * C - 20}px`; a.style.top = `${Y0 - 44}px`; rot.append(a);
+        const b = document.createElement("div"); b.className = "e09-rot af-mono"; b.textContent = l;
+        b.style.left = `${X0 - 52}px`; b.style.top = `${Y0 + k * 10 * C + 5 * C - 16}px`; rot.append(b);
+      });
+
+      const tl = gsap.timeline({ paused: true });
+      const aparece = (s, at) => tl.fromTo(s, { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.5, ease: "power2.out" }, at);
+      tl.fromTo("#e09-plano", { x: 0 }, { x: -48, duration: DUR, ease: "none" }, 0);
+      tl.fromTo("#e09-rotulos", { opacity: 0 }, { opacity: 1, duration: 0.6 }, F[0] + 0.2);
+      grupos.forEach((_, s) => tl.to(`#e09-g${s}`, { attr: { opacity: 1 }, duration: 0.3 }, F[0] + 0.6 + s * 0.065));
+      for (let k = 0; k < 5; k++) tl.to(`#e09-bl${k}`, { attr: { "stroke-dashoffset": 0 }, duration: 0.6, ease: "power2.out" }, F[1] + k * 0.2);
+      aparece("#e09-a-in", F[2] + 0.2);
+      aparece("#e09-b-in", F[2] + 4.0);
+      aparece("#e09-bart-in", F[3]);
+      aparece("#e09-kw-in", A.clave("E09", "KMO") - 0.2);
+      tl.to("#e09-kw-in", { opacity: 0, duration: 0.3 }, F[5] - 0.3);
+      aparece("#e09-kmo-in", F[4] + 0.4);
+      aparece("#e09-mara-in", F[5]);
+      window.__timelines[ID] = tl;
+    })();
+  </script>
+</template>

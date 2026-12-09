@@ -1,0 +1,126 @@
+<template>
+  <style>
+    #e07-canvas { position: absolute; inset: 0; width: 1920px; height: 1080px; }
+    .e07-nom { position: absolute; left: 0; top: 0; font-size: 30px; white-space: nowrap; will-change: transform; }
+    .e07-n { position: absolute; top: 120px; }
+    .e07-n .af-num { font-size: 120px; }
+    .e07-n .af-mono { font-size: 28px; margin-top: 10px; }
+    #e07-n1 { left: 170px; }
+    #e07-n2 { left: 1040px; }
+    #e07-mismas { position: absolute; left: 0; right: 0; top: 330px; text-align: center; font-size: 34px; }
+    #e07-fin { position: absolute; left: 0; right: 0; bottom: 70px; text-align: center; font-size: 72px; }
+  </style>
+
+  <div id="root" data-composition-id="e07" data-width="1920" data-height="1080" data-start="0" data-duration="38.242">
+    <canvas id="e07-canvas" width="1920" height="1080" data-layout-ignore></canvas>
+    <div id="e07-kw" class="af-clave af-serif clip" data-start="4.1" data-duration="7.8"><div id="e07-kw-in">Big Five</div></div>
+    <div id="e07-nombres"></div>
+    <div id="e07-n1" class="e07-n clip" data-start="12.3" data-duration="25.942"><div id="e07-n1-in"><div class="af-num">19,692</div><div class="af-mono">personas · Open Psychometrics</div></div></div>
+    <div id="e07-n2" class="e07-n clip" data-start="21.3" data-duration="16.942"><div id="e07-n2-in"><div class="af-num">23,030</div><div class="af-mono">personas · SAPA</div></div></div>
+    <div id="e07-mismas" class="af-mono clip" data-start="26.4" data-duration="11.842"><div id="e07-mismas-in">las mismas 50 preguntas</div></div>
+    <div id="e07-fin" class="af-serif clip" data-start="33.0" data-duration="5.242"><div id="e07-fin-in">Mismas preguntas. Otras personas.</div></div>
+  </div>
+
+  <script>
+    (function () {
+      const A = AF, D = AFD, ID = "e07";
+      const F = [0, 1, 2, 3, 4, 5].map((i) => A.frase("E07", i));
+      const DUR = A.T.dur.E07;
+      const st = A.escenario(document.getElementById("e07-canvas"), { nieblaCerca: 22, nieblaLejos: 60 });
+
+      // Los cinco rasgos
+      const RG = 0.45, XS = [-4.4, -2.2, 0, 2.2, 4.4];
+      const nombres = ["extraversión", "neuroticismo", "amabilidad", "responsabilidad", "apertura"];
+      const caen = XS.map((_, k) => F[0] + 0.7 + k * 0.28);
+      const rasgos = XS.map((x) => { const m = A.esfera(RG); st.scene.add(m); return m; });
+      const cont = document.getElementById("e07-nombres");
+      const nomEls = nombres.map((n, k) => {
+        const d = document.createElement("div"); d.className = "e07-nom af-mono"; d.id = `e07-nom${k}`;
+        d.innerHTML = `<div id="e07-nom${k}-in">${n}</div>`; cont.append(d); return d;
+      });
+
+      // Dos bloques personas × preguntas: BIG5 completo, SAPA con huecos (86 % faltante)
+      const COLS = 50, FILAS = 22, PASO = 0.1, RP = 0.036;
+      const ancho = (COLS - 1) * PASO, fondo = (FILAS - 1) * PASO;
+      const X1 = -0.6 - ancho, X2 = 0.6;
+      const geoP = new THREE.SphereGeometry(RP, 10, 8);
+      const mat1 = A.matNegro(), mat2 = A.matNegro();
+      const b1 = new THREE.InstancedMesh(geoP, mat1, COLS * FILAS);
+      const rnd = A.mulberry32(23), llenos = [];
+      for (let f = 0; f < FILAS; f++) for (let c = 0; c < COLS; c++) if (rnd() > D.n.pct_faltante) llenos.push([f, c]);
+      const b2 = new THREE.InstancedMesh(geoP, mat2, llenos.length);
+      st.scene.add(b1, b2);
+      const tmp = new THREE.Object3D();
+      // Fila de las 50 preguntas sobre cada bloque y la línea que las une
+      const cab1 = new THREE.InstancedMesh(new THREE.SphereGeometry(0.045, 12, 10), A.matNegro(), COLS);
+      const cab2 = new THREE.InstancedMesh(new THREE.SphereGeometry(0.045, 12, 10), A.matNegro(), COLS);
+      st.scene.add(cab1, cab2);
+      const YC = fondo / 2 + 0.35;
+      const union = A.linea([X1, YC + 0.18, 0.05], [X2 + ancho, YC + 0.18, 0.05]); st.scene.add(union);
+
+      function dibuja(t) {
+        const sube = A.muySuave((t - F[2] + 0.3) / 3.0);
+        st.orbita(A.lerp(-0.12, 0, sube) + 0.004 * t, A.lerp(14, 11.5, sube), A.lerp(4.3, 9.8, sube), [0, A.lerp(0, 0.1, sube), A.lerp(1.0, 0, sube)]);
+
+        const sale = A.rampa(t, F[2], 0.9);
+        rasgos.forEach((m, k) => {
+          const u = (t - caen[k]) / 0.9;
+          const z = u < 0 ? 30 : u < 1 ? A.lerp(7, 0, A.rebote(u)) : 0;
+          m.position.set(XS[k], 0, RG + z + sale * 3);
+          m.visible = t >= caen[k] && sale < 0.99;
+          m.castShadow = sale < 0.4;
+          m.material.opacity = 1 - sale;
+          m.scale.setScalar(Math.max(1 - 0.6 * sale, 0.0001));
+        });
+
+        const k1 = (t - (F[2] + 0.4)) / 2.2;
+        let n = 0;
+        for (let f = 0; f < FILAS; f++) for (let c = 0; c < COLS; c++) {
+          const s = A.suave((k1 - (f / FILAS) * 0.7) / 0.3);
+          tmp.position.set(X1 + c * PASO, fondo / 2 - f * PASO, RP);
+          tmp.scale.setScalar(Math.max(s, 0.0001)); tmp.updateMatrix(); b1.setMatrixAt(n++, tmp.matrix);
+        }
+        b1.instanceMatrix.needsUpdate = true;
+        const k2 = (t - (F[3] + 0.3)) / 2.2;
+        llenos.forEach(([f, c], i) => {
+          const s = A.suave((k2 - (f / FILAS) * 0.7) / 0.3);
+          tmp.position.set(X2 + c * PASO, fondo / 2 - f * PASO, RP);
+          tmp.scale.setScalar(Math.max(s, 0.0001)); tmp.updateMatrix(); b2.setMatrixAt(i, tmp.matrix);
+        });
+        b2.instanceMatrix.needsUpdate = true;
+        const kc = (t - (F[4] + 0.2)) / 1.6;
+        for (let c = 0; c < COLS; c++) {
+          const s = A.suave((kc - c / COLS * 0.6) / 0.4);
+          tmp.scale.setScalar(Math.max(s, 0.0001));
+          tmp.position.set(X1 + c * PASO, YC, 0.045); tmp.updateMatrix(); cab1.setMatrixAt(c, tmp.matrix);
+          tmp.position.set(X2 + c * PASO, YC, 0.045); tmp.updateMatrix(); cab2.setMatrixAt(c, tmp.matrix);
+        }
+        cab1.instanceMatrix.needsUpdate = true; cab2.instanceMatrix.needsUpdate = true;
+        union.material.opacity = 0.9 * A.rampa(t, F[4] + 1.6, 0.6);
+
+        st.pinta();
+        nomEls.forEach((el, k) => {
+          const [sx, sy] = st.pantalla(XS[k], 0, 0);
+          el.style.transform = `translate(${sx - 100}px, ${sy + 44}px)`;
+          el.style.width = "200px"; el.style.textAlign = "center";
+        });
+      }
+      A.alBuscar("E07", dibuja);
+      dibuja(0);
+
+      const tl = gsap.timeline({ paused: true });
+      const aparece = (s, at) => tl.fromTo(s, { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.5, ease: "power2.out" }, at);
+      aparece("#e07-kw-in", A.clave("E07", "Big Five") - 0.1);
+      tl.to("#e07-kw-in", { opacity: 0, duration: 0.3 }, F[2] - 0.4);
+      nombres.forEach((_, k) => {
+        tl.fromTo(`#e07-nom${k}-in`, { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.4 }, F[1] + 0.9 + k * 0.95);
+        tl.to(`#e07-nom${k}-in`, { opacity: 0, duration: 0.4 }, F[2]);
+      });
+      aparece("#e07-n1-in", F[2] + 0.6);
+      aparece("#e07-n2-in", F[3] + 0.4);
+      aparece("#e07-mismas-in", F[4] + 1.8);
+      aparece("#e07-fin-in", F[5]);
+      window.__timelines[ID] = tl;
+    })();
+  </script>
+</template>

@@ -1,0 +1,93 @@
+<template>
+  <style>
+    #e08-svg { position: absolute; left: 0; top: 0; }
+    #e08-preg { position: absolute; left: 0; right: 0; top: 250px; text-align: center; font-size: 60px; }
+    .e08-esc { position: absolute; left: 0; right: 0; height: 120px; }
+    .e08-d { position: absolute; top: 0; width: 100px; margin-left: -50px; text-align: center; }
+    .e08-d .af-num { font-size: 96px; }
+    #e08-regla { position: absolute; left: 0; right: 0; top: 560px; text-align: center; font-size: 34px; }
+    #e08-sapa-t { position: absolute; left: 0; right: 0; top: 660px; text-align: center; font-size: 32px; line-height: 1.5; }
+    #e08-pie { bottom: 70px; }
+    #e08-n26 { left: 120px; right: auto; top: 90px; }
+    #e08-n26 .af-num { font-size: 120px; }
+    #e08-quedan { position: absolute; left: 0; right: 0; top: 380px; text-align: center; }
+    #e08-quedan .af-num { font-size: 210px; }
+    #e08-quedan .af-mono { font-size: 34px; margin-top: 18px; }
+  </style>
+
+  <div id="root" data-composition-id="e08" data-width="1920" data-height="1080" data-start="0" data-duration="34.138">
+    <div id="e08-plano" class="af-plano"></div>
+    <svg id="e08-svg" width="1920" height="1080" viewBox="0 0 1920 1080" data-layout-ignore><g id="e08-filas"></g></svg>
+    <div id="e08-kw" class="af-clave af-serif clip" data-start="0.5" data-duration="2.2"><div id="e08-kw-in">limpiar</div></div>
+    <div id="e08-preg" class="af-mono clip" data-start="2.6" data-duration="17.4"><div id="e08-preg-in">«No hablo mucho.»</div></div>
+    <div id="e08-esc5" class="e08-esc clip" style="top: 400px" data-start="2.6" data-duration="17.4"></div>
+    <div id="e08-regla" class="af-mono af-gris clip" data-start="9.5" data-duration="10.5"><div id="e08-regla-in">x → 6 − x</div></div>
+    <div id="e08-esc6" class="e08-esc clip" style="top: 780px" data-start="14.4" data-duration="5.6"></div>
+    <div id="e08-sapa-t" class="af-mono clip" data-start="14.4" data-duration="5.6"><div id="e08-sapa-t-in">SAPA · escala de 1 a 6 · neuroticismo volteado → x → 7 − x</div></div>
+    <div id="e08-n18" class="af-dato clip" data-start="4.0" data-duration="16.0"><div id="e08-n18-in"><div class="af-num">18</div><div class="af-mono">preguntas al revés</div></div></div>
+    <div id="e08-n26" class="af-dato clip" data-start="20.3" data-duration="8.5"><div id="e08-n26-in"><div class="af-num">26</div><div class="af-mono">contestaron lo mismo en las 50</div></div></div>
+    <div id="e08-pie" class="af-pie af-mono af-gris clip" data-start="25.1" data-duration="3.7"><div id="e08-pie-in">con preguntas al revés, eso solo pasa si no leíste</div></div>
+    <div id="e08-quedan" class="clip" data-start="28.9" data-duration="5.238"><div id="e08-quedan-in"><div class="af-num">19,692</div><div class="af-mono">personas en el análisis</div></div></div>
+  </div>
+
+  <script>
+    (function () {
+      const A = AF, D = AFD, ID = "e08";
+      const F = [0, 1, 2, 3, 4, 5, 6].map((i) => A.frase("E08", i));
+      const DUR = A.T.dur.E08;
+      const escala = (id, n, x0, paso) => {
+        const c = document.getElementById(id);
+        for (let k = 1; k <= n; k++) {
+          const d = document.createElement("div"); d.className = "e08-d"; d.id = `${id}-${k}`;
+          d.style.left = `${x0 + (k - 1) * paso}px`; d.innerHTML = `<div class="af-num">${k}</div>`; c.append(d);
+        }
+      };
+      escala("e08-esc5", 5, 960 - 2 * 170, 170);
+      escala("e08-esc6", 6, 960 - 2.5 * 150, 150);
+
+      // 26 personas × 50 respuestas idénticas, que se tachan y se van
+      const NS = "http://www.w3.org/2000/svg", g = document.getElementById("e08-filas");
+      const x0 = 420, y0 = 300, dx = 22.5, dy = 24;
+      for (let f = 0; f < 26; f++) {
+        const fila = document.createElementNS(NS, "g"); fila.setAttribute("id", `e08-r${f}`); fila.setAttribute("opacity", 0);
+        for (let c = 0; c < 50; c++) {
+          const p = document.createElementNS(NS, "circle");
+          p.setAttribute("cx", x0 + c * dx); p.setAttribute("cy", y0 + f * dy); p.setAttribute("r", 7); p.setAttribute("fill", "#a8a8a8");
+          fila.append(p);
+        }
+        const l = document.createElementNS(NS, "line");
+        Object.entries({ x1: x0 - 16, y1: y0 + f * dy, x2: x0 + 49 * dx + 16, y2: y0 + f * dy, stroke: "#111", "stroke-width": 4,
+          pathLength: 1, "stroke-dasharray": 1, "stroke-dashoffset": 1, id: `e08-t${f}` }).forEach(([k, v]) => l.setAttribute(k, v));
+        fila.append(l); g.append(fila);
+      }
+
+      const tl = gsap.timeline({ paused: true });
+      const aparece = (s, at) => tl.fromTo(s, { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.5, ease: "power2.out" }, at);
+      tl.fromTo("#e08-plano", { x: 0 }, { x: -48, duration: DUR, ease: "none" }, 0);
+      aparece("#e08-kw-in", F[0] + 0.05);
+      aparece("#e08-preg-in", F[1]);
+      for (let k = 1; k <= 5; k++) tl.fromTo(`#e08-esc5-${k}`, { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.35 }, F[1] + 0.6 + k * 0.12);
+      aparece("#e08-n18-in", F[1] + 1.5);
+      // El 5 se vuelve 1 y el 1, 5: cada número viaja a su lugar espejo con un pequeño arco
+      for (let k = 1; k <= 5; k++) {
+        const dx5 = (6 - 2 * k) * 170;
+        tl.to(`#e08-esc5-${k}`, { x: dx5, duration: 1.3, ease: "power2.inOut" }, F[2] + 0.3);
+        tl.to(`#e08-esc5-${k}`, { y: -50 * Math.sign(3 - k), duration: 0.65, ease: "power1.out", yoyo: true, repeat: 1 }, F[2] + 0.3);
+      }
+      aparece("#e08-regla-in", F[2] + 1.0);
+      aparece("#e08-sapa-t-in", F[3]);
+      for (let k = 1; k <= 6; k++) tl.fromTo(`#e08-esc6-${k}`, { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.35 }, F[3] + 0.4 + k * 0.1);
+      for (let k = 1; k <= 6; k++) tl.to(`#e08-esc6-${k}`, { x: (7 - 2 * k) * 150, duration: 1.3, ease: "power2.inOut" }, F[3] + 2.4);
+      tl.to(["#e08-preg-in", "#e08-esc5", "#e08-esc6", "#e08-regla-in", "#e08-sapa-t-in", "#e08-n18-in"], { opacity: 0, duration: 0.4 }, F[4] - 0.4);
+      // Personas sin variación
+      for (let f = 0; f < 26; f++) tl.to(`#e08-r${f}`, { attr: { opacity: 1 }, duration: 0.25 }, F[4] + 0.3 + f * 0.06);
+      aparece("#e08-n26-in", F[4] + 0.4);
+      for (let f = 0; f < 26; f++) tl.to(`#e08-t${f}`, { attr: { "stroke-dashoffset": 0 }, duration: 0.45, ease: "power2.out" }, F[4] + 2.6 + f * 0.07);
+      tl.to("#e08-filas", { opacity: 0, duration: 1.0 }, F[5] + 1.4);
+      aparece("#e08-pie-in", F[5]);
+      tl.to("#e08-n26-in", { opacity: 0, duration: 0.4 }, F[6] - 0.5);
+      tl.fromTo("#e08-quedan-in", { opacity: 0, scale: 0.94 }, { opacity: 1, scale: 1, duration: 0.6, ease: "power2.out" }, F[6]);
+      window.__timelines[ID] = tl;
+    })();
+  </script>
+</template>

@@ -1,0 +1,98 @@
+<template>
+  <style>
+    #e10-svg { position: absolute; left: 0; top: 0; }
+    .e10-eje { position: absolute; font-size: 28px; }
+    #e10-crit { position: absolute; left: 1260px; top: 230px; }
+    .e10-fila { display: flex; align-items: baseline; gap: 26px; height: 150px; }
+    .e10-fila .af-mono { font-size: 34px; width: 250px; }
+    .e10-fila .af-num { font-size: 120px; }
+    #e10-azar { position: absolute; left: 0; right: 0; bottom: 60px; text-align: center; font-size: 30px; }
+    .e10-card { position: absolute; left: 1180px; font-size: 30px; line-height: 1.45; }
+    #e10-f6 { top: 300px; }
+    #e10-f7 { top: 560px; }
+    .e10-card b { font-weight: 500; }
+    #e10-cinco { left: 1180px; right: auto; top: 780px; }
+    #e10-cinco .af-num { font-size: 130px; }
+  </style>
+
+  <div id="root" data-composition-id="e10" data-width="1920" data-height="1080" data-start="0" data-duration="45.466">
+    <div id="e10-plano" class="af-plano"></div>
+    <svg id="e10-svg" width="1920" height="1080" viewBox="0 0 1920 1080" data-layout-ignore>
+      <g id="e10-ejes"></g>
+      <line id="e10-kaiser" stroke="#9a9a9a" stroke-width="2" stroke-dasharray="4 6" />
+      <polyline id="e10-azarl" fill="none" stroke="#111" stroke-width="2.4" stroke-dasharray="12 9" />
+      <polyline id="e10-curva" fill="none" stroke="#111" stroke-width="3" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1" />
+      <g id="e10-pts"></g>
+      <g id="e10-lupas"></g>
+      <circle id="e10-anillo5" r="26" fill="none" stroke="#111" stroke-width="3" opacity="0" />
+    </svg>
+    <div id="e10-rot"></div>
+    <div id="e10-crit" class="clip" data-start="4.8" data-duration="19.4"></div>
+    <div id="e10-azar" class="af-mono af-gris clip" data-start="9.8" data-duration="14.4"><div id="e10-azar-in">- - -  azar (análisis paralelo): con 20,000 personas casi todo le gana</div></div>
+    <div id="e10-f6" class="e10-card af-mono clip" data-start="28.7" data-duration="16.766"><div id="e10-f6-in"><b>factor 6</b> · A1 · N2 · N4<br /><span class="af-gris">redactadas al revés:<br />la forma de preguntar</span></div></div>
+    <div id="e10-f7" class="e10-card af-mono clip" data-start="35.5" data-duration="9.966"><div id="e10-f7-in"><b>factor 7</b> · O1 · O8<br /><span class="af-gris">«vocabulario amplio»<br />«uso palabras difíciles»</span></div></div>
+    <div id="e10-cinco" class="af-dato clip" data-start="39.8" data-duration="5.666"><div id="e10-cinco-in"><div class="af-num">5</div><div class="af-mono">factores</div></div></div>
+    <div id="e10-kw" class="af-clave af-serif clip" data-start="39.9" data-duration="5.566"><div id="e10-kw-in">artefactos</div></div>
+  </div>
+
+  <script>
+    (function () {
+      const A = AF, D = AFD, ID = "e10";
+      const F = [0, 1, 2, 3, 4, 5, 6].map((i) => A.frase("E10", i));
+      const DUR = A.T.dur.E10;
+      const NS = "http://www.w3.org/2000/svg";
+      const mk = (tag, attrs, padre) => { const e = document.createElementNS(NS, tag); Object.entries(attrs).forEach(([k, v]) => e.setAttribute(k, v)); padre.append(e); return e; };
+      const X0 = 230, X1 = 1060, Y0 = 900, Y1 = 220, N = 15, VMAX = 9;
+      const px = (k) => X0 + (X1 - X0) * (k - 1) / (N - 1), py = (v) => Y0 - (Y0 - Y1) * v / VMAX;
+      const ejes = document.getElementById("e10-ejes");
+      mk("line", { x1: X0 - 30, y1: Y0, x2: X1 + 30, y2: Y0, stroke: "#111", "stroke-width": 2 }, ejes);
+      mk("line", { x1: X0 - 30, y1: Y0, x2: X0 - 30, y2: Y1 - 20, stroke: "#111", "stroke-width": 2 }, ejes);
+      const rot = document.getElementById("e10-rot");
+      const etq = (txt, x, y, cls = "") => { const d = document.createElement("div"); d.className = `e10-eje af-mono ${cls}`; d.textContent = txt; d.style.left = `${x}px`; d.style.top = `${y}px`; rot.append(d); };
+      [1, 5, 10, 15].forEach((k) => etq(String(k), px(k) - 8, Y0 + 14));
+      [0, 2, 4, 6, 8].forEach((v) => etq(String(v), X0 - 78, py(v) - 16));
+      etq("factor", (X0 + X1) / 2 - 40, Y0 + 56, "af-gris");
+      etq("valor propio", X0 - 30, Y1 - 76, "af-gris");
+
+      const vp = D.vp.slice(0, N), az = D.azar.slice(0, N);
+      document.getElementById("e10-curva").setAttribute("points", vp.map((v, k) => `${px(k + 1)},${py(v)}`).join(" "));
+      document.getElementById("e10-azarl").setAttribute("points", az.map((v, k) => `${px(k + 1)},${py(v)}`).join(" "));
+      const kl = document.getElementById("e10-kaiser");
+      Object.entries({ x1: X0 - 30, y1: py(1), x2: X1 + 30, y2: py(1) }).forEach(([k, v]) => kl.setAttribute(k, v));
+      const pts = document.getElementById("e10-pts");
+      vp.forEach((v, k) => mk("circle", { id: `e10-p${k}`, cx: px(k + 1), cy: py(v), r: 10, fill: "#111", opacity: 0 }, pts));
+      const lupas = document.getElementById("e10-lupas");
+      [5, 6].forEach((k) => mk("circle", { id: `e10-l${k}`, cx: px(k + 1), cy: py(vp[k]), r: 30, fill: "none", stroke: "#111", "stroke-width": 2.5, opacity: 0 }, lupas));
+      const a5 = document.getElementById("e10-anillo5");
+      a5.setAttribute("cx", px(5)); a5.setAttribute("cy", py(vp[4]));
+
+      const crit = document.getElementById("e10-crit");
+      [["codo", 5], ["MAP", 6], ["paralelo", 7], ["Kaiser", 8]].forEach(([c, k], i) => {
+        const f = document.createElement("div"); f.className = "e10-fila"; f.id = `e10-c${i}`;
+        f.innerHTML = `<div class="af-mono">${c}</div><div class="af-num">${k}</div>`; crit.append(f);
+      });
+
+      const tl = gsap.timeline({ paused: true });
+      const aparece = (s, at) => tl.fromTo(s, { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.5, ease: "power2.out" }, at);
+      tl.fromTo("#e10-plano", { x: 0 }, { x: -48, duration: DUR, ease: "none" }, 0);
+      tl.fromTo(["#e10-ejes", "#e10-rot"], { opacity: 0 }, { opacity: 1, duration: 0.5 }, F[0]);
+      tl.to("#e10-curva", { attr: { "stroke-dashoffset": 0 }, duration: 2.6, ease: "power1.inOut" }, F[0] + 0.4);
+      vp.forEach((_, k) => tl.to(`#e10-p${k}`, { attr: { opacity: 1 }, duration: 0.2 }, F[0] + 0.4 + k * 0.17));
+      [0.3, 1.6, 2.9, 4.3].forEach((d, i) => aparece(`#e10-c${i}`, F[1] + d));
+      tl.fromTo("#e10-kaiser", { opacity: 0 }, { opacity: 1, duration: 0.5 }, F[1] + 4.3);
+      tl.fromTo("#e10-azarl", { opacity: 0 }, { opacity: 1, duration: 0.6 }, F[1] + 2.9);
+      aparece("#e10-azar-in", F[2] + 0.3);
+      tl.to("#e10-crit", { opacity: 0, duration: 0.4 }, F[3] - 0.2);
+      tl.to("#e10-azar-in", { opacity: 0, duration: 0.4 }, F[3] - 0.2);
+      [5, 6].forEach((k, i) => tl.fromTo(`#e10-l${k}`, { attr: { opacity: 0, r: 60 } }, { attr: { opacity: 1, r: 30 }, duration: 0.6, ease: "power2.out" }, F[3] + 0.4 + i * 0.3));
+      aparece("#e10-f6-in", F[4]);
+      aparece("#e10-f7-in", F[5]);
+      aparece("#e10-kw-in", A.clave("E10", "artefactos") - 0.2);
+      tl.to("#e10-lupas", { opacity: 0.25, duration: 0.5 }, F[6]);
+      tl.to(["#e10-f6-in", "#e10-f7-in"], { opacity: 0.35, duration: 0.5 }, F[6]);
+      tl.fromTo("#e10-anillo5", { attr: { opacity: 0, r: 60 } }, { attr: { opacity: 1, r: 26 }, duration: 0.6, ease: "power2.out" }, F[6] + 0.3);
+      aparece("#e10-cinco-in", F[6] + 0.4);
+      window.__timelines[ID] = tl;
+    })();
+  </script>
+</template>
