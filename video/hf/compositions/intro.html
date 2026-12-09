@@ -1,0 +1,329 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      background: #ffffff;
+      overflow: hidden;
+    }
+    #intro-canvas {
+      position: absolute;
+      inset: 0;
+      width: 1920px;
+      height: 1080px;
+    }
+    .intro-mono {
+      font-family: "IBM Plex Mono", monospace;
+      color: #111;
+    }
+    .intro-serif {
+      font-family: "EB Garamond", serif;
+      font-style: italic;
+      color: #111;
+    }
+    .intro-num {
+      font-family: "Inter", sans-serif;
+      font-weight: 900;
+      color: #111;
+      letter-spacing: -0.03em;
+      line-height: 0.9;
+    }
+    /* Carátula */
+    #intro-cover {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 250px;
+      text-align: center;
+    }
+    #intro-cover-inner {
+      display: inline-block;
+      padding: 36px 64px;
+      background: rgba(255, 255, 255, 0.82);
+    }
+    #intro-cover-top {
+      font-size: 28px;
+      letter-spacing: 0.14em;
+      color: #6f6f6f;
+    }
+    #intro-cover-title {
+      font-size: 96px;
+      line-height: 1.02;
+      margin: 26px 0 22px;
+    }
+    #intro-cover-data {
+      font-size: 30px;
+    }
+    #intro-cover-foot {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 54px;
+      text-align: center;
+      font-size: 28px;
+      color: #6f6f6f;
+    }
+    /* Preguntas */
+    .intro-q {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 92px;
+      text-align: center;
+      font-size: 44px;
+    }
+    /* Números pegados a cada esfera: la envoltura se mueve con la cámara; el hijo se anima con GSAP */
+    .intro-tag {
+      position: absolute;
+      left: 0;
+      top: 0;
+      will-change: transform;
+    }
+    .intro-tag .intro-num {
+      font-size: 104px;
+    }
+    .intro-tag .intro-mono {
+      font-size: 28px;
+      margin-top: 6px;
+    }
+    .intro-lbl {
+      position: absolute;
+      left: 0;
+      top: 0;
+      font-size: 28px;
+      color: #6f6f6f;
+      white-space: nowrap;
+    }
+    #intro-crowd-num {
+      position: absolute;
+      right: 120px;
+      top: 110px;
+      text-align: left;
+    }
+    #intro-crowd-num .intro-num {
+      font-size: 150px;
+    }
+    #intro-crowd-num .intro-mono {
+      font-size: 28px;
+      margin-top: 8px;
+    }
+  </style>
+
+  <div id="root" data-composition-id="intro" data-width="1920" data-height="1080" data-start="0" data-duration="33.218">
+    <canvas id="intro-canvas" width="1920" height="1080" data-layout-ignore></canvas>
+
+    <div id="intro-cover" class="clip" data-start="0" data-duration="3.9">
+      <div id="intro-cover-inner">
+        <div id="intro-cover-top" class="intro-mono">UNIVERSIDAD NACIONAL AUTÓNOMA DE MÉXICO · FES ACATLÁN</div>
+        <div id="intro-cover-title" class="intro-serif">Análisis factorial exploratorio<br />de la personalidad</div>
+        <div id="intro-cover-data" class="intro-mono">Open Psychometrics · SAPA-Project</div>
+      </div>
+    </div>
+    <div id="intro-cover-foot" class="clip intro-mono" data-start="0" data-duration="3.9">
+      Leo Yahir Carpio Angeles · Prof. Mahil Herrera Maldonado · diciembre 2026
+    </div>
+
+    <div id="intro-q1" class="clip intro-q intro-mono" data-start="4.55" data-duration="5.7">¿Eres el alma de la fiesta?</div>
+    <div id="intro-q2" class="clip intro-q intro-mono" data-start="10.28" data-duration="3.46">¿Inicias conversaciones?</div>
+    <div id="intro-q3" class="clip intro-q intro-mono" data-start="13.74" data-duration="8.9">¿Te molesta ser el centro de atención?</div>
+
+    <div id="intro-tag1" class="intro-tag clip" data-start="6.0" data-duration="16.6"><div id="intro-tag1-in"><div class="intro-num">4</div><div class="intro-mono">respuesta</div></div></div>
+    <div id="intro-tag2" class="intro-tag clip" data-start="11.6" data-duration="11.0"><div id="intro-tag2-in"><div class="intro-num">4</div><div class="intro-mono">respuesta</div></div></div>
+    <div id="intro-tag3" class="intro-tag clip" data-start="15.1" data-duration="7.5"><div id="intro-tag3-in"><div class="intro-num">5</div><div class="intro-mono">respuesta</div></div></div>
+
+    <div id="intro-lbl1" class="intro-lbl intro-mono clip" data-start="4.55" data-duration="22.4">pregunta 1</div>
+    <div id="intro-lbl2" class="intro-lbl intro-mono clip" data-start="10.28" data-duration="16.7">pregunta 2</div>
+    <div id="intro-lbl3" class="intro-lbl intro-mono clip" data-start="13.74" data-duration="13.2">pregunta 3</div>
+
+    <div id="intro-crowd-num" class="clip" data-start="29.4" data-duration="3.8"><div id="intro-crowd-in"><div class="intro-num">42,722</div><div class="intro-mono">personas</div></div></div>
+  </div>
+
+  <script>
+    (function () {
+      // ------------------------------------------------------------ tiempos (segundos de esta escena)
+      const T0 = 4.0 + 0.45;                       // la voz de E01 empieza aquí
+      const F = [0.1, 5.83, 9.29, 12.9, 18.22, 23.0].map((x) => T0 + x);
+      const DUR = 33.218;
+      const XS = [-3.4, 0, 3.4], VAL = [4, 4, 5], U = 0.62, R = 0.42;
+      const DROP = [F[0] + 0.6, F[1] + 0.5, F[2] + 0.6];
+
+      // ------------------------------------------------------------ Three.js
+      const canvas = document.getElementById("intro-canvas");
+      const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, preserveDrawingBuffer: true });
+      renderer.setPixelRatio(1);
+      renderer.setSize(1920, 1080, false);
+      renderer.setClearColor(0xffffff, 1);
+      renderer.shadowMap.enabled = true;
+      renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+      renderer.outputColorSpace = THREE.SRGBColorSpace;
+
+      const scene = new THREE.Scene();
+      scene.fog = new THREE.Fog(0xffffff, 16, 40);   // la rejilla se pierde en el horizonte
+      const camera = new THREE.PerspectiveCamera(32, 1920 / 1080, 0.1, 200);
+      camera.up.set(0, 0, 1);
+
+      scene.add(new THREE.HemisphereLight(0xffffff, 0xdddddd, 1.6));
+      const key = new THREE.DirectionalLight(0xffffff, 2.2);
+      key.position.set(-2.2, -1.6, 14);
+      key.castShadow = true;
+      key.shadow.mapSize.set(2048, 2048);
+      key.shadow.radius = 8;
+      key.shadow.camera.left = -14; key.shadow.camera.right = 14;
+      key.shadow.camera.top = 14; key.shadow.camera.bottom = -14;
+      scene.add(key);
+
+      // Piso que solo recibe sombra
+      const piso = new THREE.Mesh(new THREE.PlaneGeometry(120, 120), new THREE.ShadowMaterial({ opacity: 0.16 }));
+      piso.receiveShadow = true;
+      scene.add(piso);
+
+      // Rejilla de puntos (sprite redondo)
+      const spr = document.createElement("canvas"); spr.width = spr.height = 64;
+      const g = spr.getContext("2d"); g.fillStyle = "#fff"; g.beginPath(); g.arc(32, 32, 30, 0, Math.PI * 2); g.fill();
+      const texPunto = new THREE.CanvasTexture(spr);
+      const pts = [];
+      for (let x = -30; x <= 30.01; x += 0.75) for (let y = -30; y <= 30.01; y += 0.75) pts.push(x, y, 0.002);
+      const geoPts = new THREE.BufferGeometry();
+      geoPts.setAttribute("position", new THREE.Float32BufferAttribute(pts, 3));
+      const rejilla = new THREE.Points(geoPts, new THREE.PointsMaterial({
+        color: 0x7a7a7a, size: 0.085, map: texPunto, alphaTest: 0.5, transparent: true, sizeAttenuation: true,
+      }));
+      scene.add(rejilla);
+
+      // Esferas
+      const matEsfera = new THREE.MeshStandardMaterial({ color: 0x0e0e0e, roughness: 0.32, metalness: 0.0 });
+      const geoEsfera = new THREE.SphereGeometry(R, 64, 48);
+      const esferas = XS.map((x) => {
+        const m = new THREE.Mesh(geoEsfera, matEsfera);
+        m.castShadow = true; m.position.set(x, 0, 30); scene.add(m); return m;
+      });
+
+      // Reglas de 1 a 5
+      const matLinea = new THREE.LineBasicMaterial({ color: 0x111111, transparent: true, opacity: 0 });
+      const reglas = XS.map((x) => {
+        const grp = new THREE.Group();
+        const v = [new THREE.Vector3(x, 0, 0), new THREE.Vector3(x, 0, 5 * U)];
+        for (let k = 1; k <= 5; k++) v.push(new THREE.Vector3(x - 0.1, 0, k * U), new THREE.Vector3(x + 0.1, 0, k * U));
+        const geo = new THREE.BufferGeometry().setFromPoints(v);
+        const lin = new THREE.LineSegments(geo, matLinea.clone()); grp.add(lin); scene.add(grp); return lin;
+      });
+
+      // "Algo" detrás: anillo punteado arriba y líneas punteadas a las esferas
+      const ALTO_ALGO = 4.7;
+      const anillo = new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints(
+        Array.from({ length: 96 }, (_, i) => new THREE.Vector3(0.62 * Math.cos(i / 96 * Math.PI * 2), 0, ALTO_ALGO + 0.62 * Math.sin(i / 96 * Math.PI * 2)))),
+        new THREE.LineDashedMaterial({ color: 0x111111, dashSize: 0.09, gapSize: 0.07, transparent: true, opacity: 0 }));
+      anillo.computeLineDistances(); scene.add(anillo);
+      const hilos = XS.map((x, i) => {
+        const l = new THREE.Line(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(0, 0, ALTO_ALGO - 0.62), new THREE.Vector3(x, 0, VAL[i] * U + 0.2)]),
+          new THREE.LineDashedMaterial({ color: 0x777777, dashSize: 0.1, gapSize: 0.08, transparent: true, opacity: 0 }));
+        l.computeLineDistances(); scene.add(l); return l;
+      });
+
+      // Multitud (sembrada, determinista)
+      function mulberry32(a) { return function () { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+      const rnd = mulberry32(2026);
+      const N = 220;
+      const multitud = new THREE.InstancedMesh(new THREE.SphereGeometry(0.13, 24, 16), matEsfera, N);
+      multitud.castShadow = true;
+      const pos = [], retraso = [];
+      for (let i = 0; i < N; i++) {
+        let x, y; do { x = (rnd() - 0.5) * 26; y = (rnd() - 0.5) * 22 + 3; } while (Math.abs(x) < 4.6 && Math.abs(y) < 1.2);
+        pos.push([x, y]); retraso.push(rnd() * 1.6);
+      }
+      scene.add(multitud);
+      const tmp = new THREE.Object3D();
+
+      // ------------------------------------------------------------ utilidades
+      const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+      const lerp = (a, b, k) => a + (b - a) * k;
+      const suave = (x) => { x = clamp(x); return x * x * (3 - 2 * x); };
+      const rebote = (x) => {                     // easeOutBounce
+        x = clamp(x); const n = 7.5625, d = 2.75;
+        if (x < 1 / d) return n * x * x;
+        if (x < 2 / d) return n * (x -= 1.5 / d) * x + 0.75;
+        if (x < 2.5 / d) return n * (x -= 2.25 / d) * x + 0.9375;
+        return n * (x -= 2.625 / d) * x + 0.984375;
+      };
+
+      function alturaEsfera(i, t) {
+        const d = DROP[i];
+        if (t < d) return 30;
+        const caida = (t - d) / 0.9;                                   // cae al piso con rebote
+        if (caida < 1) return lerp(8, 0, rebote(caida));
+        const sube = suave((t - d - 1.0) / 1.1);                       // sube a su respuesta
+        let h = sube * (VAL[i] * U - R);
+        const baja = suave((t - (F[5] + 0.1)) / 0.9);                  // al final vuelven al piso
+        return h * (1 - baja);
+      }
+
+      const tagEls = [1, 2, 3].map((k) => document.getElementById("intro-tag" + k));
+      const lblEls = [1, 2, 3].map((k) => document.getElementById("intro-lbl" + k));
+      const v3 = new THREE.Vector3();
+      function aPantalla(x, y, z) {
+        v3.set(x, y, z).project(camera);
+        return [(v3.x + 1) / 2 * 1920, (1 - v3.y) / 2 * 1080];
+      }
+
+      function renderAt(t) {
+        // Cámara: órbita lenta y, al final, se aleja y sube para mostrar a la multitud
+        const salida = suave((t - F[5]) / 3.2);
+        const th = lerp(-0.32, -0.08, suave(t / F[5])) + 0.2 * salida;
+        const dist = lerp(13.5, 22, salida), alto = lerp(4.3, 9.5, salida);
+        camera.position.set(Math.sin(th) * dist, -Math.cos(th) * dist, alto);
+        camera.lookAt(0, 0, lerp(1.6, 0.6, salida));
+        camera.updateProjectionMatrix();
+
+        esferas.forEach((e, i) => { e.position.set(XS[i], 0, R + alturaEsfera(i, t)); e.visible = t >= DROP[i]; });
+        reglas.forEach((l, i) => {
+          const entra = clamp((t - (DROP[i] - 0.5)) / 0.4), sale = clamp((t - F[5]) / 0.6);
+          l.material.opacity = 0.9 * entra * (1 - sale);
+        });
+        const algo = clamp((t - (F[4] + 0.3)) / 0.8) * (1 - clamp((t - F[5]) / 0.6));
+        anillo.material.opacity = algo;
+        hilos.forEach((h, i) => { h.material.opacity = 0.9 * clamp((t - (F[4] + 1.0 + i * 0.35)) / 0.5) * (1 - clamp((t - F[5]) / 0.6)); });
+
+        for (let i = 0; i < N; i++) {
+          const k = suave((t - (F[5] + 0.6 + retraso[i])) / 0.5);
+          tmp.position.set(pos[i][0], pos[i][1], 0.13 * k);
+          tmp.scale.setScalar(Math.max(k, 0.0001));
+          tmp.updateMatrix(); multitud.setMatrixAt(i, tmp.matrix);
+        }
+        multitud.instanceMatrix.needsUpdate = true;
+
+        renderer.render(scene, camera);
+
+        // Etiquetas HTML pegadas a la escena 3D
+        esferas.forEach((e, i) => {
+          const [sx, sy] = aPantalla(XS[i], 0, e.position.z);
+          tagEls[i].style.transform = `translate(${sx + 64}px, ${sy - 64}px)`;
+          const [bx, by] = aPantalla(XS[i], 0, 0);
+          lblEls[i].style.transform = `translate(${bx - 62}px, ${by + 22}px)`;
+        });
+      }
+
+      window.addEventListener("hf-seek", (e) => renderAt(e.detail.time));
+      renderAt(0);
+
+      // ------------------------------------------------------------ textos con GSAP
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#intro-cover-inner", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.8, ease: "power2.out" }, 0.1);
+      tl.fromTo("#intro-cover-foot", { opacity: 0 }, { opacity: 1, duration: 0.8 }, 0.3);
+      tl.to("#intro-cover-inner", { opacity: 0, duration: 0.5, ease: "power1.in" }, 3.3);
+      tl.to("#intro-cover-foot", { opacity: 0, duration: 0.5 }, 3.3);
+      ["#intro-q1", "#intro-q2", "#intro-q3"].forEach((q, i) => {
+        tl.fromTo(q, { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.45, ease: "power2.out" }, F[i] + 0.0);
+      });
+      [["#intro-tag1-in", DROP[0] + 2.1], ["#intro-tag2-in", DROP[1] + 2.1], ["#intro-tag3-in", DROP[2] + 2.1]].forEach(([s, at]) => {
+        tl.fromTo(s, { opacity: 0, x: -10 }, { opacity: 1, x: 0, duration: 0.4, ease: "power2.out" }, at);
+        tl.to(s, { opacity: 0, duration: 0.4 }, F[4] - 0.2);
+      });
+      ["#intro-lbl1", "#intro-lbl2", "#intro-lbl3"].forEach((s, i) => {
+        tl.fromTo(s, { opacity: 0 }, { opacity: 1, duration: 0.4 }, F[i]);
+        tl.to(s, { opacity: 0, duration: 0.4 }, F[5]);
+      });
+      tl.fromTo("#intro-crowd-in", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.5, ease: "power2.out" }, 29.45);
+      window.__timelines["intro"] = tl;
+    })();
+  </script>
+</template>
