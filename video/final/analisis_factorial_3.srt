@@ -1,0 +1,545 @@
+1
+00:00:04,450 --> 00:00:09,600
+Contesta esta pregunta: ¿eres el
+alma de la fiesta? Del uno al cinco.
+
+2
+00:00:09,650 --> 00:00:12,620
+Ahora esta otra: ¿inicias conversaciones?
+
+3
+00:00:12,770 --> 00:00:15,980
+Y una más: ¿te molesta
+ser el centro de atención?
+
+4
+00:00:16,370 --> 00:00:21,420
+Si contestaste alto en la primera, casi
+seguro contestaste alto en las otras dos.
+
+5
+00:00:21,650 --> 00:00:25,580
+No es casualidad. Algo dentro
+de ti contestó las tres.
+
+6
+00:00:25,890 --> 00:00:30,860
+Hoy vamos a buscar ese algo en las
+respuestas de más de cuarenta mil personas.
+
+7
+00:00:32,749 --> 00:00:36,379
+Pon a veinte mil personas a
+contestar cincuenta preguntas.
+
+8
+00:00:36,429 --> 00:00:38,139
+Cada pregunta es un punto.
+
+9
+00:00:38,189 --> 00:00:43,819
+Toma dos preguntas. Si quien contesta alto
+en una también contesta alto en la otra,
+
+10
+00:00:43,869 --> 00:00:46,339
+esas dos suben y bajan juntas.
+
+11
+00:00:46,389 --> 00:00:49,419
+Acércalas. Eso es una correlación.
+
+12
+00:00:49,469 --> 00:00:53,379
+Haz lo mismo con las mil doscientas
+veinticinco parejas posibles.
+
+13
+00:00:53,429 --> 00:00:57,719
+Y los cincuenta puntos ya no
+están revueltos: forman grupos.
+
+14
+00:00:59,608 --> 00:01:02,518
+Ahora pregúntate: ¿por qué se juntan?
+
+15
+00:01:02,568 --> 00:01:08,118
+Porque detrás de cada grupo hay algo que empuja
+todas las respuestas en la misma dirección.
+
+16
+00:01:08,168 --> 00:01:12,998
+No lo ves. No lo preguntaste.
+Nadie lo midió. Pero ahí está.
+
+17
+00:01:13,048 --> 00:01:14,898
+Eso es un factor latente.
+
+18
+00:01:15,208 --> 00:01:16,838
+El modelo lo dice así:
+
+19
+00:01:16,888 --> 00:01:20,678
+cada respuesta es una mezcla
+de unos pocos factores comunes,
+
+20
+00:01:20,728 --> 00:01:23,558
+más una parte que es solo de esa pregunta.
+
+21
+00:01:23,608 --> 00:01:28,578
+Las preguntas no hacen al factor.
+El factor hace a las preguntas.
+
+22
+00:01:30,467 --> 00:01:33,837
+Cada pregunta depende de su
+factor en distinta medida.
+
+23
+00:01:34,067 --> 00:01:39,597
+Dibuja una flecha desde el factor hasta
+la pregunta. Entre más larga, más depende.
+
+24
+00:01:39,987 --> 00:01:44,417
+"Hablo con mucha gente en las
+fiestas": cero punto setenta y cuatro.
+
+25
+00:01:44,467 --> 00:01:46,097
+Eso es una carga.
+
+26
+00:01:46,147 --> 00:01:50,737
+Elévala al cuadrado y sabes qué parte
+de la respuesta viene de los factores:
+
+27
+00:01:50,787 --> 00:01:54,257
+más o menos la mitad.
+Eso es la comunalidad.
+
+28
+00:01:54,307 --> 00:01:57,437
+Lo que sobra es de la
+pregunta: su unicidad.
+
+29
+00:01:57,667 --> 00:02:01,917
+Ahí caben los matices de cada
+frase y el error de quien contesta.
+
+30
+00:02:03,806 --> 00:02:07,236
+Para encontrar las cargas
+usé ejes principales:
+
+31
+00:02:07,286 --> 00:02:10,996
+el algoritmo adivina qué parte
+de cada pregunta es común,
+
+32
+00:02:11,046 --> 00:02:15,896
+calcula las cargas, corrige su adivinanza
+y repite hasta que ya no cambia.
+
+33
+00:02:16,126 --> 00:02:19,576
+Pero los ejes que encuentra
+no apuntan a nada en especial.
+
+34
+00:02:19,726 --> 00:02:25,336
+Así que gíralos. Gíralos hasta que cada
+eje pase justo por un grupo de preguntas.
+
+35
+00:02:25,566 --> 00:02:31,256
+Eso es una rotación. No cambia lo que
+el modelo explica; solo lo hace legible.
+
+36
+00:02:31,486 --> 00:02:34,476
+Y si dejas que los ejes
+no queden perpendiculares,
+
+37
+00:02:34,526 --> 00:02:36,856
+los factores pueden correlacionarse.
+
+38
+00:02:37,086 --> 00:02:41,976
+Eso es una rotación oblicua.
+La que usé se llama promax.
+
+39
+00:02:43,865 --> 00:02:47,815
+Ojo: esto no es análisis
+de componentes principales.
+
+40
+00:02:47,865 --> 00:02:52,535
+Componentes resume toda la varianza
+de las preguntas, incluido el ruido.
+
+41
+00:02:52,585 --> 00:02:56,115
+El análisis factorial solo
+explica la parte que comparten.
+
+42
+00:02:56,265 --> 00:02:59,395
+Busca la causa común, no el resumen.
+
+43
+00:03:01,284 --> 00:03:06,734
+Mi proyecto pone a prueba la teoría más
+famosa de la personalidad: el Big Five.
+
+44
+00:03:06,964 --> 00:03:13,714
+Cinco rasgos: extraversión, neuroticismo,
+amabilidad, responsabilidad y apertura.
+
+45
+00:03:13,764 --> 00:03:17,234
+Usé dos bases públicas.
+Open Psychometrics:
+
+46
+00:03:17,284 --> 00:03:22,174
+diecinueve mil setecientas personas,
+cincuenta preguntas, todas contestadas.
+
+47
+00:03:22,324 --> 00:03:27,634
+Y SAPA: veintitrés mil personas, pero
+cada una contestó solo una parte.
+
+48
+00:03:27,684 --> 00:03:30,914
+Revisando las claves,
+encontré algo importante:
+
+49
+00:03:30,964 --> 00:03:35,074
+SAPA trae exactamente las
+mismas cincuenta preguntas.
+
+50
+00:03:35,124 --> 00:03:38,014
+Mismas preguntas. Otras personas.
+
+51
+00:03:39,903 --> 00:03:41,773
+Primero, limpiar.
+
+52
+00:03:41,823 --> 00:03:45,053
+Dieciocho preguntas están
+redactadas al revés.
+
+53
+00:03:45,103 --> 00:03:48,793
+"No hablo mucho" mide
+extraversión, pero al contrario.
+
+54
+00:03:48,943 --> 00:03:53,613
+Así que las volteé: el cinco
+se vuelve uno, y el uno, cinco.
+
+55
+00:03:53,663 --> 00:03:58,253
+En SAPA la escala va del uno al seis
+y el neuroticismo viene volteado,
+
+56
+00:03:58,303 --> 00:04:00,073
+así que también lo alineé.
+
+57
+00:04:00,143 --> 00:04:05,533
+Después quité a veintiséis personas que
+contestaron lo mismo en las cincuenta preguntas.
+
+58
+00:04:05,583 --> 00:04:09,093
+Con preguntas al revés,
+eso solo pasa si no leíste.
+
+59
+00:04:09,143 --> 00:04:13,033
+Quedaron diecinueve mil
+seiscientas noventa y dos personas.
+
+60
+00:04:14,922 --> 00:04:19,352
+¿Las preguntas se contestan en grupos?
+Mira la matriz de correlaciones.
+
+61
+00:04:19,402 --> 00:04:21,732
+Cada punto es una pareja de preguntas.
+
+62
+00:04:21,802 --> 00:04:22,932
+Cinco bloques.
+
+63
+00:04:23,082 --> 00:04:27,432
+Las preguntas del mismo rasgo
+correlacionan cero punto treinta y cinco.
+
+64
+00:04:27,482 --> 00:04:31,272
+Las de rasgos distintos,
+apenas cero punto cero nueve.
+
+65
+00:04:31,322 --> 00:04:34,552
+La prueba de Bartlett
+descarta que no haya relación.
+
+66
+00:04:34,602 --> 00:04:38,832
+Y el índice KMO compara las
+correlaciones con las parciales:
+
+67
+00:04:38,882 --> 00:04:40,792
+cero punto noventa y uno.
+
+68
+00:04:40,842 --> 00:04:44,772
+Maravilloso, según Kaiser.
+Sí hay algo que buscar.
+
+69
+00:04:46,661 --> 00:04:49,951
+¿Cuántos factores? Aquí
+los criterios se pelean.
+
+70
+00:04:50,101 --> 00:04:54,451
+El codo de la gráfica dice
+cinco. La prueba MAP, seis.
+
+71
+00:04:54,501 --> 00:04:58,251
+El análisis paralelo, siete. Kaiser, ocho.
+
+72
+00:04:58,301 --> 00:05:03,131
+El análisis paralelo compara cada valor
+propio con el que daría el puro azar.
+
+73
+00:05:03,181 --> 00:05:07,891
+Pero con veinte mil personas, hasta
+un detalle diminuto le gana al azar.
+
+74
+00:05:07,941 --> 00:05:12,451
+Así que no me quedé con el número:
+miré qué eran los factores de más.
+
+75
+00:05:12,501 --> 00:05:16,931
+El sexto juntaba preguntas
+redactadas al revés. No es un rasgo:
+
+76
+00:05:16,981 --> 00:05:18,811
+es la forma de preguntar.
+
+77
+00:05:18,861 --> 00:05:23,211
+El séptimo juntaba dos preguntas
+casi iguales sobre vocabulario.
+
+78
+00:05:23,261 --> 00:05:26,831
+Son artefactos del cuestionario.
+Me quedé con cinco.
+
+79
+00:05:28,720 --> 00:05:33,150
+Extraje cinco factores con ejes
+principales y los roté con promax.
+
+80
+00:05:33,200 --> 00:05:38,590
+Y pasó esto: cada factor tomó exactamente
+las diez preguntas de un rasgo.
+
+81
+00:05:38,640 --> 00:05:41,870
+Nadie le dijo al modelo
+qué preguntas iban juntas.
+
+82
+00:05:41,920 --> 00:05:46,430
+Cuarenta y siete de cincuenta cargan
+arriba de cero punto cuarenta en su rasgo,
+
+83
+00:05:46,480 --> 00:05:48,750
+y ninguna carga fuerte en otro.
+
+84
+00:05:48,800 --> 00:05:54,410
+La más alta: "me identifico con lo que
+sienten los demás". Cero punto ochenta y dos.
+
+85
+00:05:54,800 --> 00:05:58,950
+Las tres más débiles también caen
+en su rasgo, pero se reparten:
+
+86
+00:05:59,000 --> 00:06:02,430
+"rara vez me siento triste"
+está redactada al revés,
+
+87
+00:06:02,480 --> 00:06:07,050
+y "hago que la gente se sienta a
+gusto" tiene algo de extraversión.
+
+88
+00:06:08,939 --> 00:06:12,149
+¿Los rasgos son
+independientes? No del todo.
+
+89
+00:06:12,379 --> 00:06:16,809
+El neuroticismo va en contra de la
+extraversión y de la responsabilidad:
+
+90
+00:06:16,859 --> 00:06:19,049
+menos cero punto treinta y uno.
+
+91
+00:06:19,099 --> 00:06:21,609
+La amabilidad va de la mano con las dos.
+
+92
+00:06:21,659 --> 00:06:26,169
+Están relacionados, pero son
+distintos. Por eso la rotación oblicua,
+
+93
+00:06:26,219 --> 00:06:28,789
+aunque varimax da casi lo mismo.
+
+94
+00:06:30,678 --> 00:06:33,588
+Faltaba la prueba de fuego: SAPA.
+
+95
+00:06:33,638 --> 00:06:36,308
+Cada persona contestó unas seis preguntas,
+
+96
+00:06:36,358 --> 00:06:41,088
+así que cada correlación sale de un grupo
+distinto de unas quinientas personas.
+
+97
+00:06:41,398 --> 00:06:46,148
+La matriz que resulta ni siquiera es
+válida: tiene valores propios negativos,
+
+98
+00:06:46,198 --> 00:06:48,688
+como si alguna varianza
+fuera menor que cero.
+
+99
+00:06:49,078 --> 00:06:53,408
+La suavicé, y ninguna correlación
+cambió más de dos centésimas.
+
+100
+00:06:53,718 --> 00:06:58,928
+Aquí el KMO no sirve, porque necesita
+invertir una matriz casi singular.
+
+101
+00:06:59,238 --> 00:07:03,968
+Pero sus correlaciones se parecen a las de
+la otra base en cero punto noventa y seis.
+
+102
+00:07:04,358 --> 00:07:08,828
+Repetí todo. Ahora el codo
+y MAP coinciden en cinco.
+
+103
+00:07:08,878 --> 00:07:11,808
+Cuarenta y nueve de cincuenta
+preguntas en su rasgo.
+
+104
+00:07:12,038 --> 00:07:16,188
+Y la congruencia de Tucker, que
+compara las cargas de las dos muestras,
+
+105
+00:07:16,238 --> 00:07:20,548
+dio entre cero punto noventa y
+ocho y cero punto noventa y nueve.
+
+106
+00:07:20,598 --> 00:07:25,028
+Arriba de cero punto noventa y
+cinco, se consideran el mismo factor.
+
+107
+00:07:25,078 --> 00:07:27,408
+Son los mismos cinco rasgos.
+
+108
+00:07:29,297 --> 00:07:34,207
+Ojo con los límites: son voluntarios
+de internet, casi todos jóvenes,
+
+109
+00:07:34,257 --> 00:07:38,407
+y las preguntas se diseñaron para
+encontrar estos cinco rasgos.
+
+110
+00:07:38,457 --> 00:07:43,007
+Pero nadie ha visto nunca la
+extraversión. Nadie la ha pesado.
+
+111
+00:07:43,057 --> 00:07:45,047
+No medimos la extraversión.
+
+112
+00:07:45,097 --> 00:07:46,507
+La inferimos.
+
+113
+00:07:48,396 --> 00:07:53,366
+De cincuenta preguntas y cuarenta
+mil personas, salieron cinco rasgos.
+
+114
+00:07:53,516 --> 00:07:56,486
+Y si lo desmontas entero,
+vuelves al principio.
+
+115
+00:07:56,716 --> 00:07:58,566
+Una sola respuesta.
