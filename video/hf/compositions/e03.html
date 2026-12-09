@@ -1,0 +1,59 @@
+<template>
+  <style>
+    #e03-canvas { position: absolute; inset: 0; width: 1920px; height: 1080px; }
+    #e03-formula { position: absolute; left: 0; right: 0; bottom: 64px; text-align: center; }
+    #e03-formula-in { display: inline-block; padding: 14px 30px; background: rgba(255, 255, 255, 0.88); font-size: 38px; }
+  </style>
+
+  <div id="root" data-composition-id="e03" data-width="1920" data-height="1080" data-start="0" data-duration="31.546">
+    <canvas id="e03-canvas" width="1920" height="1080" data-layout-ignore></canvas>
+    <div id="e03-kw" class="af-clave af-serif clip" data-start="15.9" data-duration="9.4"><div id="e03-kw-in">factor latente</div></div>
+    <div id="e03-formula" class="af-mono clip" data-start="17.7" data-duration="13.846"><div id="e03-formula-in">respuesta = carga × factor común + parte propia</div></div>
+    <div id="e03-fin" class="af-clave af-serif clip" data-start="25.2" data-duration="6.346"><div id="e03-fin-in">el factor hace a las preguntas</div></div>
+  </div>
+
+  <script>
+    (function () {
+      const A = AF, D = AFD, ID = "e03";
+      const F = [0, 1, 2, 3, 4, 5].map((i) => A.frase("E03", i));
+      const st = A.escenario(document.getElementById("e03-canvas"), { nieblaCerca: 24, nieblaLejos: 60 });
+      const R0 = 0.24, ALTO = 3.7, RA = 0.72;
+      const grp = A.posicionesGrupos(), cen = A.centrosGrupos();
+
+      const esf = grp.map(([x, y]) => { const m = A.esfera(R0); m.position.set(x, y, R0); st.scene.add(m); return m; });
+      const anillos = cen.map(([x, y]) => { const a = A.anillo(RA, { dash: 0.12, gap: 0.09 }); a.position.set(x, y, ALTO); st.scene.add(a); return a; });
+      const rnd = A.mulberry32(5);
+      const hilos = grp.map(([x, y], i) => {
+        const k = Math.floor(i / 10), c = cen[k];
+        const l = A.linea([c[0], c[1], ALTO - RA], [x, y, 2 * R0], { punteada: true, color: 0x555555 });
+        st.scene.add(l); return [l, rnd()];
+      });
+
+      function dibuja(t) {
+        const baja = A.muySuave(t / 5.5);
+        st.orbita(A.lerp(0.147, 0.02, baja) + 0.005 * t, A.lerp(15.5, 17.5, baja), A.lerp(12, 7.2, baja),
+          [0, A.lerp(0.6, 0.2, baja), A.lerp(0, 1.6, baja)]);
+        anillos.forEach((a, k) => {
+          const entra = A.rampa(t, F[1] + 0.3 + k * 0.35, 0.7);
+          let late = 0;
+          [F[2] + 0.1, F[2] + 1.9, F[2] + 3.8].forEach((p) => { const u = (t - p) / 0.9; if (u > 0 && u < 1) late += Math.sin(u * Math.PI) * 0.12; });
+          a.material.opacity = entra;
+          a.scale.setScalar(Math.max(0.0001, (0.6 + 0.4 * entra) * (1 + late)));
+          a.quaternion.copy(st.camera.quaternion);          // el anillo siempre de frente a la cámara
+          a.rotateX(Math.PI / 2);
+        });
+        hilos.forEach(([l, r], i) => { l.material.opacity = 0.85 * A.rampa(t, F[5] + 0.2 + (i / 50) * 1.8 + r * 0.2, 0.4); });
+        st.pinta();
+      }
+      A.alBuscar("E03", dibuja);
+      dibuja(0);
+
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#e03-kw-in", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.5, ease: "power2.out" }, A.clave("E03", "factor latente") - 0.1);
+      tl.to("#e03-kw-in", { opacity: 0, duration: 0.3 }, 24.95);
+      tl.fromTo("#e03-formula-in", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.5, ease: "power2.out" }, F[4]);
+      tl.fromTo("#e03-fin-in", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.5, ease: "power2.out" }, F[5] + 2.2);
+      window.__timelines[ID] = tl;
+    })();
+  </script>
+</template>

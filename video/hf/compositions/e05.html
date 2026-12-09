@@ -1,0 +1,103 @@
+<template>
+  <style>
+    #e05-svg { position: absolute; left: 0; top: 0; }
+    #e05-iter { position: absolute; left: 140px; top: 120px; font-size: 34px; }
+    #e05-ley { position: absolute; left: 140px; bottom: 90px; font-size: 30px; line-height: 1.6; }
+    #e05-nota { bottom: 60px; }
+    #e05-grados { position: absolute; font-size: 30px; }
+    #e05-promax { position: absolute; right: 140px; bottom: 90px; text-align: right; font-size: 38px; }
+    #e05-titulo { position: absolute; left: 0; right: 0; top: 860px; text-align: center; font-size: 34px; }
+  </style>
+
+  <div id="root" data-composition-id="e05" data-width="1920" data-height="1080" data-start="0" data-duration="38.122">
+    <div id="e05-plano" class="af-plano"></div>
+    <svg id="e05-svg" width="1920" height="1080" viewBox="0 0 1920 1080" data-layout-ignore>
+      <g id="e05-conv"></g>
+      <g id="e05-cargas" opacity="0">
+        <g id="e05-puntos"></g>
+        <g id="e05-ejes">
+          <line id="e05-eje1" x1="420" y1="600" x2="1500" y2="600" stroke="#111" stroke-width="3" />
+          <g id="e05-eje2g"><line id="e05-eje2" x1="960" y1="960" x2="960" y2="240" stroke="#111" stroke-width="3" /></g>
+        </g>
+        <path id="e05-arco" fill="none" stroke="#111" stroke-width="2.4" opacity="0" />
+      </g>
+    </svg>
+    <div id="e05-iter" class="af-mono clip" data-start="0.4" data-duration="10.6">iteración <span id="e05-k">0</span></div>
+    <div id="e05-dato" class="af-dato clip" data-start="0.4" data-duration="10.6"><div id="e05-dato-in"><div class="af-num" id="e05-h">0.000</div><div class="af-mono">h² promedio</div></div></div>
+    <div id="e05-titulo" class="af-mono af-gris clip" data-start="0.4" data-duration="10.6">ejes principales: estima h², extrae, vuelve a estimar</div>
+    <div id="e05-ley" class="af-mono clip" data-start="11.0" data-duration="27.122"><div>● extraversión</div><div class="af-gris">● neuroticismo</div></div>
+    <div id="e05-kw1" class="af-clave af-serif clip" data-start="21.3" data-duration="5.4"><div id="e05-kw1-in">rotación</div></div>
+    <div id="e05-nota" class="af-pie af-mono af-gris clip" data-start="22.7" data-duration="4.1">misma comunalidad, distinta lectura</div>
+    <div id="e05-kw2" class="af-clave af-serif clip" data-start="33.0" data-duration="5.122"><div id="e05-kw2-in">rotación oblicua</div></div>
+    <div id="e05-promax" class="af-mono clip" data-start="33.2" data-duration="4.922"><div id="e05-promax-in">promax</div></div>
+    <div id="e05-grados" class="af-mono clip" data-start="29.3" data-duration="8.822"><div id="e05-grados-in">108°</div></div>
+  </div>
+
+  <script>
+    (function () {
+      const A = AF, D = AFD, ID = "e05";
+      const F = [0, 1, 2, 3, 4, 5].map((i) => A.frase("E05", i));
+      const DUR = A.T.dur.E05;
+      const NS = "http://www.w3.org/2000/svg";
+      const mk = (tag, attrs, padre) => { const e = document.createElementNS(NS, tag); Object.entries(attrs).forEach(([k, v]) => e.setAttribute(k, v)); padre.append(e); return e; };
+
+      // ---------------------------------------------------------- 1. convergencia de ejes principales
+      const H = D.historia_h2, nH = H.length;
+      const conv = document.getElementById("e05-conv");
+      const x0 = 520, x1 = 1400, yb = 760, yt = 340;
+      const hmin = Math.min(...H) - 0.01, hmax = Math.max(...H) + 0.01;
+      const px = (k) => x0 + (x1 - x0) * k / (nH - 1), py = (h) => yb - (yb - yt) * (h - hmin) / (hmax - hmin);
+      mk("line", { x1: x0, y1: yb + 30, x2: x1, y2: yb + 30, stroke: "#bbb", "stroke-width": 2 }, conv);
+      const pts = H.map((h, k) => `${px(k)},${py(h)}`).join(" ");
+      mk("polyline", { id: "e05-curva", points: pts, fill: "none", stroke: "#111", "stroke-width": 2.4, pathLength: 1, "stroke-dasharray": 1, "stroke-dashoffset": 1 }, conv);
+      H.forEach((h, k) => mk("circle", { id: `e05-c${k}`, cx: px(k), cy: py(h), r: 9, fill: "#111", opacity: 0 }, conv));
+
+      // ---------------------------------------------------------- 2. plano de cargas
+      const phiEN = D.phi[0][1], angN = Math.acos(phiEN), giro = -0.6, esc = 560, O = [960, 600];
+      const u = [Math.cos(giro), Math.sin(giro)], v = [Math.cos(giro + angN), Math.sin(giro + angN)];
+      const ptsG = document.getElementById("e05-puntos");
+      for (let i = 0; i < 20; i++) {
+        const cE = D.cargas[i][0], cN = D.cargas[i][1];
+        const x = esc * (cE * u[0] + cN * v[0]), y = esc * (cE * u[1] + cN * v[1]);
+        mk("circle", { cx: O[0] + x, cy: O[1] - y, r: 13, fill: i < 10 ? "#111" : "#9a9a9a", class: "e05-p", opacity: 0 }, ptsG);
+      }
+      // Arco entre eje 1 (girado) y eje 2 (oblicuo): ángulos en pantalla (y hacia abajo)
+      const r = 90, a1 = -giro, a2 = -(giro + angN);
+      const arco = `M ${O[0] + r * Math.cos(a1)} ${O[1] + r * Math.sin(a1)} A ${r} ${r} 0 0 0 ${O[0] + r * Math.cos(a2)} ${O[1] + r * Math.sin(a2)}`;
+      document.getElementById("e05-arco").setAttribute("d", arco);
+      const am = (a1 + a2) / 2, gr = document.getElementById("e05-grados");
+      gr.style.left = `${O[0] + 150 * Math.cos(am) - 30}px`; gr.style.top = `${O[1] + 150 * Math.sin(am) - 18}px`;
+      document.getElementById("e05-grados-in").textContent = `${Math.round(angN * 180 / Math.PI)}°`;
+
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#e05-plano", { x: 0 }, { x: -48, duration: DUR, ease: "none" }, 0);
+      tl.fromTo(["#e05-iter", "#e05-dato-in", "#e05-titulo"], { opacity: 0 }, { opacity: 1, duration: 0.4 }, 0.45);
+      const paso = (F[1] - 2.2) / nH;
+      const estado = { k: 0 };
+      const kEl = document.getElementById("e05-k"), hEl = document.getElementById("e05-h");
+      tl.fromTo(estado, { k: 0 }, {
+        k: nH - 1, duration: paso * (nH - 1), ease: "none",
+        onUpdate: () => { const k = Math.round(estado.k); kEl.textContent = k; hEl.textContent = H[k].toFixed(3); },
+      }, 0.6);
+      tl.to("#e05-curva", { attr: { "stroke-dashoffset": 0 }, duration: paso * (nH - 1), ease: "none" }, 0.6);
+      H.forEach((_, k) => tl.fromTo(`#e05-c${k}`, { opacity: 0 }, { opacity: 1, duration: 0.15 }, 0.6 + paso * k));
+      tl.to(["#e05-conv", "#e05-iter", "#e05-dato-in", "#e05-titulo"], { opacity: 0, duration: 0.4 }, F[1] - 0.5);
+
+      tl.to("#e05-cargas", { opacity: 1, duration: 0.5 }, F[1]);
+      tl.fromTo(".e05-p", { opacity: 0, scale: 0, transformOrigin: "50% 50%" }, { opacity: 1, scale: 1, duration: 0.3, stagger: 0.05 }, F[1] + 0.2);
+      tl.fromTo("#e05-ley", { opacity: 0 }, { opacity: 1, duration: 0.4 }, F[1] + 0.4);
+      // Rotación ortogonal: los dos ejes giran juntos
+      tl.fromTo("#e05-ejes", { rotation: 0, svgOrigin: "960 600" }, { rotation: -giro * 180 / Math.PI, svgOrigin: "960 600", duration: 3.0, ease: "power2.inOut" }, F[2] + 0.3);
+      tl.fromTo("#e05-kw1-in", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.5, ease: "power2.out" }, A.clave("E05", "rotación") - 0.1);
+      tl.to("#e05-kw1-in", { opacity: 0, duration: 0.3 }, F[4] - 0.2);
+      tl.fromTo("#e05-nota", { opacity: 0 }, { opacity: 1, duration: 0.4 }, F[3] + 2.0);
+      // Oblicua: el eje 2 se inclina hacia la nube de neuroticismo
+      tl.fromTo("#e05-eje2g", { rotation: 0, svgOrigin: "960 600" }, { rotation: -(angN - Math.PI / 2) * 180 / Math.PI, svgOrigin: "960 600", duration: 2.2, ease: "power2.inOut" }, F[4] + 0.3);
+      tl.fromTo("#e05-arco", { opacity: 0 }, { opacity: 1, duration: 0.5 }, F[4] + 2.6);
+      tl.fromTo("#e05-grados-in", { opacity: 0 }, { opacity: 1, duration: 0.5 }, F[4] + 2.7);
+      tl.fromTo("#e05-kw2-in", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.5, ease: "power2.out" }, A.clave("E05", "oblicua") - 0.1);
+      tl.fromTo("#e05-promax-in", { opacity: 0 }, { opacity: 1, duration: 0.4 }, F[5] + 2.0);
+      window.__timelines[ID] = tl;
+    })();
+  </script>
+</template>

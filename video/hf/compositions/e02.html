@@ -1,0 +1,132 @@
+<template>
+  <style>
+    #e02-canvas { position: absolute; inset: 0; width: 1920px; height: 1080px; }
+    .e02-lbl { position: absolute; left: 0; top: 0; font-size: 28px; color: #111; white-space: nowrap; will-change: transform; }
+  </style>
+
+  <div id="root" data-composition-id="e02" data-width="1920" data-height="1080" data-start="0" data-duration="27.826">
+    <canvas id="e02-canvas" width="1920" height="1080" data-layout-ignore></canvas>
+
+    <div id="e02-lbl-a" class="e02-lbl af-mono clip" data-start="6.4" data-duration="11.6"><div id="e02-lbl-a-in">soy el alma de la fiesta</div></div>
+    <div id="e02-lbl-b" class="e02-lbl af-mono clip" data-start="6.4" data-duration="11.6"><div id="e02-lbl-b-in">hablo con mucha gente en las fiestas</div></div>
+
+    <div id="e02-n1" class="af-dato clip" data-start="4.2" data-duration="10.4"><div id="e02-n1-in"><div class="af-num">50</div><div class="af-mono">preguntas</div></div></div>
+    <div id="e02-n2" class="af-dato clip" data-start="14.6" data-duration="3.9"><div id="e02-n2-in"><div class="af-num">0.59</div><div class="af-mono">r · E1 con E7</div></div></div>
+    <div id="e02-n3" class="af-dato clip" data-start="18.4" data-duration="5.0"><div id="e02-n3-in"><div class="af-num">1,225</div><div class="af-mono">parejas</div></div></div>
+    <div id="e02-n4" class="af-dato clip" data-start="23.5" data-duration="4.326"><div id="e02-n4-in"><div class="af-num">0.35</div><div class="af-mono">r promedio · mismo rasgo</div></div></div>
+
+    <div id="e02-kw" class="af-clave af-serif clip" data-start="16.8" data-duration="1.7"><div id="e02-kw-in">correlación</div></div>
+  </div>
+
+  <script>
+    (function () {
+      const A = AF, D = AFD, ID = "e02";
+      const F = [0, 1, 2, 3, 4, 5].map((i) => A.frase("E02", i));
+      const DUR = A.T.dur.E02;
+      const st = A.escenario(document.getElementById("e02-canvas"), { nieblaCerca: 24, nieblaLejos: 60 });
+
+      // Multitud del final de E01 (misma semilla y posiciones) que se desvanece.
+      const rndM = A.mulberry32(2026), NM = 220;
+      const matM = A.matNegro();
+      const multitud = new THREE.InstancedMesh(new THREE.SphereGeometry(0.13, 24, 16), matM, NM);
+      multitud.castShadow = true;
+      const posM = [], retM = [];
+      for (let i = 0; i < NM; i++) {
+        let x, y; do { x = (rndM() - 0.5) * 26; y = (rndM() - 0.5) * 22 + 3; } while (Math.abs(x) < 4.6 && Math.abs(y) < 1.2);
+        posM.push([x, y]); retM.push(rndM() * 1.6);
+      }
+      st.scene.add(multitud);
+      const tmp = new THREE.Object3D();
+
+      // Las 50 preguntas
+      const R0 = 0.24;
+      const rev = A.posicionesRevueltas(), grp = A.posicionesGrupos();
+      const rndE = A.mulberry32(11);
+      const entra = D.items.map(() => rndE() * 1.6);
+      const esf = D.items.map(() => { const m = A.esfera(R0); st.scene.add(m); return m; });
+      const IA = 0, IB = 6; // E1 y E7
+
+      // Línea E1–E7 y líneas de todas las parejas con |r| > 0.3
+      const lAB = A.linea([0, 0, 0], [0, 0, 0]); st.scene.add(lAB);
+      const pares = [];
+      for (let i = 0; i < 50; i++) for (let j = i + 1; j < 50; j++) if (Math.abs(D.r[i][j]) > 0.3) {
+        const l = A.linea([0, 0, 0], [0, 0, 0], { color: 0x777777 }); st.scene.add(l); pares.push([i, j, l]);
+      }
+
+      const lblA = document.getElementById("e02-lbl-a"), lblB = document.getElementById("e02-lbl-b");
+
+      function dibuja(t) {
+        // Cámara: del cierre de E01 a una vista más alta, con deriva lenta
+        const sube = A.muySuave(t / 4.0);
+        st.orbita(A.lerp(0.12, -0.02, sube) + 0.006 * t, A.lerp(22, 15.5, sube), A.lerp(9.5, 12, sube), [0, 0.6, A.lerp(0.6, 0, sube)]);
+
+        // Multitud: se encoge cuando aparece "cada pregunta es un punto"
+        for (let i = 0; i < NM; i++) {
+          const k = 1 - A.suave((t - (F[1] - 0.3 + retM[i] * 0.6)) / 0.5);
+          tmp.position.set(posM[i][0], posM[i][1], 0.13 * k);
+          tmp.scale.setScalar(Math.max(k, 0.0001));
+          tmp.updateMatrix(); multitud.setMatrixAt(i, tmp.matrix);
+        }
+        multitud.instanceMatrix.needsUpdate = true;
+
+        const foco = A.rampa(t, F[2], 0.7) * (1 - A.rampa(t, F[4], 0.7));     // E1 y E7 resaltadas
+        const junta = A.rampa(t, F[3], 1.2) * (1 - A.rampa(t, F[4], 0.7));    // se acercan
+        const agrupa = A.muySuave((t - F[5]) / 2.6);                           // forman grupos
+        const ab = [(rev[IA][0] + rev[IB][0]) / 2, (rev[IA][1] + rev[IB][1]) / 2];
+        // "suben y bajan juntas"
+        const bob = A.rampa(t, F[2] + 2.0, 0.5) * (1 - A.rampa(t, F[3] - 0.4, 0.4)) * Math.max(0, Math.sin((t - F[2] - 2.0) * 3.2)) * 0.9;
+
+        esf.forEach((m, i) => {
+          const k = A.suave((t - (F[1] + entra[i] * 0.8)) / 0.45);
+          let x = A.lerp(rev[i][0], grp[i][0], agrupa), y = A.lerp(rev[i][1], grp[i][1], agrupa), z = R0;
+          let s = 1;
+          if (i === IA || i === IB) {
+            const lado = i === IA ? -1 : 1;
+            x = A.lerp(x, ab[0] + lado * 0.9, junta); y = A.lerp(y, ab[1], junta);
+            s = 1 + 0.6 * foco; z = R0 * s + bob;
+          } else {
+            m.material.opacity = 1 - 0.8 * foco;
+          }
+          m.position.set(x, y, z - (1 - k) * 0.6);
+          m.scale.setScalar(Math.max(k * s, 0.0001));
+        });
+
+        const pa = esf[IA].position, pb = esf[IB].position;
+        A.moverLinea(lAB, [pa.x, pa.y, pa.z], [pb.x, pb.y, pb.z]);
+        lAB.material.opacity = 0.9 * A.rampa(t, F[2] + 1.0, 0.5) * (1 - A.rampa(t, F[4], 0.5));
+
+        const lin = A.rampa(t, F[4] + 0.4, 1.4) * (1 - A.rampa(t, F[5] + 2.8, 1.0));
+        pares.forEach(([i, j, l], n) => {
+          const pi = esf[i].position, pj = esf[j].position;
+          A.moverLinea(l, [pi.x, pi.y, 0.03], [pj.x, pj.y, 0.03]);
+          l.material.opacity = 0.55 * A.clamp(lin * 1.6 - (n / pares.length) * 0.6);
+        });
+
+        st.pinta();
+
+        const [ax, ay] = st.pantalla(pa.x, pa.y, pa.z + 0.5);
+        const [bx, by] = st.pantalla(pb.x, pb.y, pb.z - 0.5);
+        lblA.style.transform = `translate(${ax - 170}px, ${ay - 62}px)`;
+        lblB.style.transform = `translate(${bx - 150}px, ${by + 20}px)`;
+      }
+      A.alBuscar("E02", dibuja);
+      dibuja(0);
+
+      const tl = gsap.timeline({ paused: true });
+      const aparece = (s, at) => tl.fromTo(s, { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.45, ease: "power2.out" }, at);
+      aparece("#e02-n1-in", 4.25);
+      tl.to("#e02-n1-in", { opacity: 0, duration: 0.3 }, 14.3);
+      aparece("#e02-n2-in", 14.65);
+      tl.to("#e02-n2-in", { opacity: 0, duration: 0.3 }, 18.2);
+      aparece("#e02-n3-in", 18.45);
+      tl.to("#e02-n3-in", { opacity: 0, duration: 0.3 }, 23.15);
+      aparece("#e02-n4-in", 23.55);
+      tl.fromTo("#e02-lbl-a-in", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 6.5);
+      tl.fromTo("#e02-lbl-b-in", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 6.7);
+      tl.to(["#e02-lbl-a-in", "#e02-lbl-b-in"], { opacity: 0, duration: 0.4 }, 17.6);
+      tl.fromTo("#e02-kw-in", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.5, ease: "power2.out" }, 16.85);
+      tl.to("#e02-kw-in", { opacity: 0, duration: 0.3 }, 18.15);
+      window.__timelines[ID] = tl;
+    })();
+  </script>
+</template>

@@ -1,0 +1,87 @@
+<template>
+  <style>
+    #e04-svg { position: absolute; left: 0; top: 0; }
+    .e04-et { position: absolute; font-size: 28px; color: #6f6f6f; white-space: nowrap; line-height: 1; }
+    #e04-nombre { position: absolute; left: 120px; top: 520px; width: 200px; text-align: center; font-size: 28px; }
+    #e04-dato { top: 690px; }
+    .e04-barra-t { position: absolute; font-size: 32px; white-space: nowrap; }
+  </style>
+
+  <div id="root" data-composition-id="e04" data-width="1920" data-height="1080" data-start="0" data-duration="32.986">
+    <div id="e04-plano" class="af-plano"></div>
+    <svg id="e04-svg" width="1920" height="1080" viewBox="0 0 1920 1080" data-layout-ignore>
+      <circle id="e04-factor" cx="220" cy="425" r="72" fill="none" stroke="#111" stroke-width="3" stroke-dasharray="10 8" />
+      <g id="e04-flechas"></g>
+      <rect id="e04-marco" x="160" y="830" width="1000" height="64" fill="none" stroke="#111" stroke-width="2.5" />
+      <rect id="e04-unico" x="160" y="830" width="1000" height="64" fill="#e4e4e4" />
+      <rect id="e04-lleno" x="160" y="830" width="573" height="64" fill="#111" />
+    </svg>
+    <div id="e04-etiquetas"></div>
+    <div id="e04-nombre" class="af-mono">Extraversión</div>
+
+    <div id="e04-dato" class="af-dato clip" data-start="10.0" data-duration="22.986"><div id="e04-dato-in"><div class="af-num">0.74</div><div class="af-mono">carga · E7</div></div></div>
+    <div id="e04-kw" class="af-clave af-serif clip" data-start="14.8" data-duration="18.186"><div id="e04-kw-in">carga</div></div>
+    <div id="e04-t1" class="e04-barra-t af-mono clip" style="left: 160px; top: 772px" data-start="16.2" data-duration="16.786">comunalidad h² = 0.57</div>
+    <div id="e04-t2" class="e04-barra-t af-mono af-gris clip" style="left: 760px; top: 912px" data-start="24.2" data-duration="8.786">unicidad ψ = 0.43</div>
+  </div>
+
+  <script>
+    (function () {
+      const A = AF, D = AFD, ID = "e04";
+      const F = [0, 1, 2, 3, 4].map((i) => A.frase("E04", i));
+      const DUR = A.T.dur.E04;
+      const cortos = ["alma de la fiesta", "no hablo mucho", "cómodo con la gente", "me quedo en segundo plano",
+        "inicio conversaciones", "tengo poco que decir", "hablo con mucha gente", "no me gusta llamar la atención",
+        "no me molesta ser el centro", "callado con desconocidos"];
+      const NS = "http://www.w3.org/2000/svg";
+      const g = document.getElementById("e04-flechas"), et = document.getElementById("e04-etiquetas");
+      const cx = 220, cy = 425, rf = 72;
+      for (let i = 0; i < 10; i++) {
+        const c = D.cargas[i][0], y = 170 + i * 56;
+        const ang = Math.atan2(y - cy, 1);
+        const x0 = cx + rf * 0.98, y0 = cy + (y - cy) * 0.18;
+        const x1 = 330 + c * 1000, y1 = y;
+        const fila = document.createElementNS(NS, "g"); fila.setAttribute("id", `e04-f${i}`);
+        const l = document.createElementNS(NS, "line");
+        Object.entries({ x1: x0, y1: y0, x2: x1 - 14, y2: y1, stroke: "#111", "stroke-width": 2.4, pathLength: 1,
+          "stroke-dasharray": 1, "stroke-dashoffset": 1, id: `e04-l${i}` }).forEach(([k, v]) => l.setAttribute(k, v));
+        const d = document.createElementNS(NS, "circle");
+        Object.entries({ cx: x1, cy: y1, r: 12, fill: "#111", id: `e04-p${i}`, opacity: 0 }).forEach(([k, v]) => d.setAttribute(k, v));
+        fila.append(l, d); g.append(fila);
+        const t = document.createElement("div");
+        t.className = "e04-et af-mono"; t.id = `e04-e${i}`;
+        t.style.left = `${x1 + 26}px`; t.style.top = `${y1 - 14}px`;
+        t.textContent = `E${i + 1} · ${cortos[i]}`;
+        et.append(t);
+      }
+
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#e04-plano", { x: 0 }, { x: -48, duration: DUR, ease: "none" }, 0);
+      tl.fromTo("#e04-factor", { opacity: 0, scale: 0.8, transformOrigin: "50% 50%" }, { opacity: 1, scale: 1, duration: 0.6, ease: "power2.out" }, 0.3);
+      tl.fromTo("#e04-nombre", { opacity: 0 }, { opacity: 1, duration: 0.5 }, 0.5);
+      for (let i = 0; i < 10; i++) {
+        const at = F[1] + 0.2 + i * 0.32;
+        tl.to(`#e04-l${i}`, { attr: { "stroke-dashoffset": 0 }, duration: 0.7, ease: "power2.out" }, at);
+        tl.fromTo(`#e04-p${i}`, { opacity: 0 }, { opacity: 1, duration: 0.3 }, at + 0.5);
+        tl.fromTo(`#e04-e${i}`, { opacity: 0, x: -8 }, { opacity: 1, x: 0, duration: 0.4 }, at + 0.55);
+      }
+      // E7: la flecha que importa
+      const otros = [0, 1, 2, 3, 4, 5, 7, 8, 9];
+      tl.to(otros.map((i) => `#e04-f${i}`), { opacity: 0.2, duration: 0.6 }, F[2]);
+      tl.to(otros.map((i) => `#e04-e${i}`), { opacity: 0.2, duration: 0.6 }, F[2]);
+      tl.to("#e04-e6", { color: "#111", duration: 0.6 }, F[2]);
+      tl.to("#e04-l6", { attr: { "stroke-width": 5 }, duration: 0.6 }, F[2]);
+      tl.fromTo("#e04-dato-in", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.5, ease: "power2.out" }, F[2] + 0.1);
+      tl.fromTo("#e04-kw-in", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.5, ease: "power2.out" }, A.clave("E04", "carga") - 0.1);
+      tl.to("#e04-kw-in", { opacity: 0, duration: 0.3 }, F[3] - 0.3);
+      // Comunalidad y unicidad
+      tl.fromTo("#e04-marco", { opacity: 0 }, { opacity: 1, duration: 0.4 }, F[3]);
+      tl.fromTo("#e04-lleno", { attr: { width: 0 } }, { attr: { width: 1000 * D.h2[6] }, duration: 1.4, ease: "power2.inOut" }, F[3] + 0.4);
+      tl.fromTo("#e04-t1", { opacity: 0 }, { opacity: 1, duration: 0.4 }, F[3] + 0.6);
+      tl.fromTo("#e04-unico", { opacity: 0 }, { opacity: 1, duration: 0.6 }, F[4]);
+      tl.fromTo("#e04-t2", { opacity: 0 }, { opacity: 1, duration: 0.4 }, F[4] + 0.2);
+      tl.fromTo("#e04-unico", { attr: { x: 160 + 1000 * D.h2[6], width: 0 } }, { attr: { width: 1000 * (1 - D.h2[6]) }, duration: 1.0, ease: "power2.out" }, F[4]);
+      window.__timelines[ID] = tl;
+    })();
+  </script>
+</template>

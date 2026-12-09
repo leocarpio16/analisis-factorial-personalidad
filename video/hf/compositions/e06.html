@@ -1,0 +1,49 @@
+<template>
+  <style>
+    #e06-svg { position: absolute; left: 0; top: 0; }
+    .e06-tit { position: absolute; top: 250px; width: 600px; text-align: center; font-size: 38px; }
+    .e06-pie { position: absolute; top: 880px; width: 600px; text-align: center; font-size: 30px; }
+    #e06-propia { position: absolute; left: 1420px; top: 400px; font-size: 28px; line-height: 1.35; }
+    #e06-ojo { position: absolute; left: 0; right: 0; top: 120px; text-align: center; font-size: 40px; }
+  </style>
+
+  <div id="root" data-composition-id="e06" data-width="1920" data-height="1080" data-start="0" data-duration="17.458">
+    <div id="e06-plano" class="af-plano"></div>
+    <svg id="e06-svg" width="1920" height="1080" viewBox="0 0 1920 1080" data-layout-ignore>
+      <rect id="e06-m1" x="530" y="320" width="240" height="540" fill="#fff" stroke="#111" stroke-width="3" />
+      <rect id="e06-l1" x="530" y="320" width="240" height="540" fill="#111" />
+      <rect id="e06-m2" x="1150" y="320" width="240" height="540" fill="#fff" stroke="#111" stroke-width="3" />
+      <rect id="e06-l2" x="1150" y="320" width="240" height="540" fill="#111" />
+      <line id="e06-raya" x1="1150" y1="320" x2="1390" y2="320" stroke="#111" stroke-width="3" stroke-dasharray="10 8" />
+    </svg>
+    <div id="e06-ojo" class="af-mono clip" data-start="0.5" data-duration="8.6"><div id="e06-ojo-in">esto no es análisis de componentes principales</div></div>
+    <div id="e06-t1" class="e06-tit af-mono clip" style="left: 350px" data-start="0.5" data-duration="16.958">componentes</div>
+    <div id="e06-p1" class="e06-pie af-mono af-gris clip" style="left: 350px" data-start="4.6" data-duration="12.858">toda la varianza</div>
+    <div id="e06-t2" class="e06-tit af-mono clip" style="left: 970px" data-start="9.3" data-duration="8.158">análisis factorial</div>
+    <div id="e06-p2" class="e06-pie af-mono af-gris clip" style="left: 970px" data-start="9.3" data-duration="8.158">solo lo común (40 %)</div>
+    <div id="e06-propia" class="af-mono af-gris clip" data-start="10.3" data-duration="7.158"><div id="e06-propia-in">parte propia<br />(no se explica)</div></div>
+    <div id="e06-kw" class="af-clave af-serif clip" data-start="13.1" data-duration="4.358"><div id="e06-kw-in">la causa común, no el resumen</div></div>
+  </div>
+
+  <script>
+    (function () {
+      const A = AF, D = AFD, ID = "e06";
+      const F = [0, 1, 2, 3].map((i) => A.frase("E06", i));
+      const DUR = A.T.dur.E06, h2 = D.n.h2_media, ALTO = 540, Y0 = 320;
+      document.querySelector("#e06-p2").textContent = `solo lo común (${Math.round(h2 * 100)} %)`;
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#e06-plano", { x: 0 }, { x: -40, duration: DUR, ease: "none" }, 0);
+      tl.fromTo("#e06-ojo-in", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.5 }, F[0]);
+      tl.to("#e06-ojo-in", { opacity: 0, duration: 0.4 }, F[2] - 0.4);
+      tl.fromTo(["#e06-m1", "#e06-t1"], { opacity: 0 }, { opacity: 1, duration: 0.5 }, F[0] + 0.3);
+      tl.fromTo("#e06-l1", { attr: { y: Y0 + ALTO, height: 0 } }, { attr: { y: Y0, height: ALTO }, duration: 1.4, ease: "power2.inOut" }, F[1]);
+      tl.fromTo("#e06-p1", { opacity: 0 }, { opacity: 1, duration: 0.4 }, F[1] + 0.4);
+      tl.fromTo(["#e06-m2", "#e06-t2", "#e06-raya"], { opacity: 0 }, { opacity: 1, duration: 0.5 }, F[2]);
+      tl.fromTo("#e06-l2", { attr: { y: Y0 + ALTO, height: 0 } }, { attr: { y: Y0 + ALTO * (1 - h2), height: ALTO * h2 }, duration: 1.4, ease: "power2.inOut" }, F[2] + 0.3);
+      tl.fromTo("#e06-p2", { opacity: 0 }, { opacity: 1, duration: 0.4 }, F[2] + 0.6);
+      tl.fromTo("#e06-propia-in", { opacity: 0, x: -10 }, { opacity: 1, x: 0, duration: 0.4 }, F[2] + 1.2);
+      tl.fromTo("#e06-kw-in", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.5, ease: "power2.out" }, F[3]);
+      window.__timelines[ID] = tl;
+    })();
+  </script>
+</template>

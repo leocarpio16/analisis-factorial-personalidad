@@ -302,7 +302,7 @@
         });
       }
 
-      window.addEventListener("hf-seek", (e) => renderAt(e.detail.time));
+      window.addEventListener("hf-seek", (e) => { if (e.detail.time <= DUR + 0.05) renderAt(Math.min(e.detail.time, DUR)); });
       renderAt(0);
 
       // ------------------------------------------------------------ textos con GSAP
