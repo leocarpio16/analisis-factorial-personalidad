@@ -99,3 +99,30 @@ def correlaciones_factores(phi, nombre="fig_phi"):
     e.numero_grande(fig, f"{m[i, j]:+.2f}", f"{phi.index[i]} · {phi.columns[j]}", x=0.68, y=0.62, ha="left", tam=72)
     fig.text(0.68, 0.36, "correlación entre factores\n(rotación promax)", size=13, va="top", linespacing=1.8)
     e.guardar(fig, nombre)
+
+
+def comparacion(c_big5, c_sapa, tucker, nombre="fig_replicacion"):
+    """Cada punto es una carga (ítem × factor): BIG5 en x, SAPA en y. Cerca de la diagonal = se replica."""
+    fig = e.plt.figure(figsize=e.TAM)
+    ax = fig.add_axes([0.08, 0.1, 0.44, 0.72])
+    x = np.asarray(c_big5, dtype=float)
+    y = np.asarray(c_sapa, dtype=float)
+    letras = np.array([i[0] for i in c_big5.index])
+    propio = np.zeros_like(x, dtype=bool)
+    for j, l in enumerate(RASGOS):
+        propio[letras == l, j] = True
+    ax.plot([-0.4, 0.9], [-0.4, 0.9], color=e.GRIS, lw=0.8, ls=(0, (2, 3)), zorder=0)
+    ax.scatter(x[~propio], y[~propio], s=22, facecolors="white", edgecolors=e.GRIS, lw=0.8)
+    ax.scatter(x[propio], y[propio], s=46, color=e.NEGRO)
+    ax.set_xlim(-0.4, 0.9)
+    ax.set_ylim(-0.4, 0.9)
+    ax.set_aspect("equal")
+    ax.set_xlabel("carga en Open Psychometrics")
+    ax.set_ylabel("carga en SAPA")
+    e.titulo(fig, "¿se repiten los rasgos?", x=0.05, y=0.96)
+    e.numero_grande(fig, f"{np.min(tucker):.2f}", "congruencia de Tucker · la más baja", x=0.6, y=0.8, ha="left", tam=72)
+    lineas = "\n".join(f"{n:<17}{v:.3f}" for n, v in zip(c_big5.columns, tucker))
+    fig.text(0.6, 0.52, lineas, size=14, va="top", linespacing=1.9)
+    fig.text(0.6, 0.17, "● carga en su propio rasgo\n○ carga en otro rasgo", size=12, va="top",
+             linespacing=1.8, color=e.GRIS)
+    e.guardar(fig, nombre)

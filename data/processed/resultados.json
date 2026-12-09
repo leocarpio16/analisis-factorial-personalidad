@@ -385,5 +385,125 @@
         "n_items_ok": 42
       }
     }
+  },
+  "replicacion_sapa": {
+    "n_efectivo_armonica": 503.49336360097135,
+    "definida_positiva": false,
+    "valor_propio_min": -0.06429577751903859,
+    "suavizada": true,
+    "cambio_max_por_suavizado": 0.016680934537872005,
+    "kmo": 0.07792874384284543,
+    "kmo_confiable": false,
+    "kmo_sensibilidad_piso": {
+      "1e-10": 0.078,
+      "0.001": 0.109,
+      "0.01": 0.272,
+      "0.05": 0.57
+    },
+    "negativos": 2,
+    "bartlett_chi2": 34267.65573007245,
+    "bartlett_gl": 1225,
+    "bartlett_p": 0.0,
+    "r_entre_muestras": 0.9586887109090433,
+    "valores_propios": [
+      8.1303,
+      4.8685,
+      4.0777,
+      3.8008,
+      3.0014,
+      1.6457,
+      1.509,
+      1.1901,
+      1.1679,
+      1.0653,
+      1.0439,
+      1.0383,
+      0.9532,
+      0.9406,
+      0.8736
+    ],
+    "azar_p95": [
+      1.7158,
+      1.6541,
+      1.5974,
+      1.5437,
+      1.5016,
+      1.4679,
+      1.4354,
+      1.4054,
+      1.3754,
+      1.3482,
+      1.3156,
+      1.2834,
+      1.2622,
+      1.2395,
+      1.2141
+    ],
+    "kaiser": 12,
+    "paralelo": 7,
+    "map": 5,
+    "codo": 5,
+    "iteraciones": 10,
+    "heywood": false,
+    "n_items_ok": 49,
+    "n_items_en_su_rasgo": 50,
+    "items_no_ok": {
+      "O9": {
+        "carga_propia": 0.397,
+        "factor_principal": "Apertura",
+        "texto": "Dedico tiempo a reflexionar."
+      }
+    },
+    "comunalidad_media": 0.4215005269255374,
+    "phi": {
+      "Extraversión": {
+        "Extraversión": 1.0,
+        "Neuroticismo": -0.235,
+        "Amabilidad": 0.262,
+        "Responsabilidad": 0.126,
+        "Apertura": 0.135
+      },
+      "Neuroticismo": {
+        "Extraversión": -0.235,
+        "Neuroticismo": 1.0,
+        "Amabilidad": -0.119,
+        "Responsabilidad": -0.285,
+        "Apertura": -0.081
+      },
+      "Amabilidad": {
+        "Extraversión": 0.262,
+        "Neuroticismo": -0.119,
+        "Amabilidad": 1.0,
+        "Responsabilidad": 0.265,
+        "Apertura": 0.132
+      },
+      "Responsabilidad": {
+        "Extraversión": 0.126,
+        "Neuroticismo": -0.285,
+        "Amabilidad": 0.265,
+        "Responsabilidad": 1.0,
+        "Apertura": 0.103
+      },
+      "Apertura": {
+        "Extraversión": 0.135,
+        "Neuroticismo": -0.081,
+        "Amabilidad": 0.132,
+        "Responsabilidad": 0.103,
+        "Apertura": 1.0
+      }
+    },
+    "tucker": {
+      "Extraversión": 0.992,
+      "Neuroticismo": 0.992,
+      "Amabilidad": 0.984,
+      "Responsabilidad": 0.989,
+      "Apertura": 0.988
+    },
+    "tucker_min": 0.9837267588104777,
+    "tucker_media": 0.9889889693351203,
+    "ajuste": {
+      "rmsr": 0.0506179280432052,
+      "pct_residuos_mayor_005": 0.28
+    }
   }
 }

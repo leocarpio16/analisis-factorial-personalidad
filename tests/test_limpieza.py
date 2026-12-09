@@ -67,3 +67,14 @@ def test_sapa_real():
         cols = [c for c in ITEMS_BIG5 if c.startswith(rasgo)]
         sub = r.loc[cols, cols].to_numpy()
         assert (sub[np.triu_indices(len(cols), 1)] > 0).mean() > 0.9, rasgo
+
+
+def test_suavizado_da_matriz_valida():
+    from src.replicacion import es_definida_positiva, suavizar
+
+    # Matriz "imposible": tres variables con correlaciones incompatibles entre sí.
+    r = np.array([[1, 0.9, -0.9], [0.9, 1, 0.9], [-0.9, 0.9, 1.0]])
+    assert not es_definida_positiva(r)[0]
+    s = suavizar(r)
+    assert es_definida_positiva(s)[0]
+    assert np.allclose(np.diag(s), 1) and np.allclose(s, s.T)

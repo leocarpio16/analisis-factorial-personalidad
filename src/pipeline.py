@@ -261,7 +261,75 @@ def bloque5():
         print(f"k={k}: ok {v['n_items_ok']}; extra:", {f: [(d['item'], d['carga']) for d in l] for f, l in v['factores_extra'].items()})
 
 
-BLOQUES = {"1": bloque1, "2": bloque2, "3": bloque3, "4": bloque4, "5": bloque5}
+def bloque6():
+    """Replicación SAPA: correlaciones por pares, revisión PD, supuestos, número de factores, extracción y Tucker."""
+    from src import graficas
+    from src.extraccion import congruencia, resumen_ajuste
+    from src.limpieza import correlaciones
+    from src.n_factores import cuantos_superan, kaiser, map_velicer, paralelo, valores_propios
+    from src.replicacion import es_definida_positiva, n_armonica, suavizar
+    from src.supuestos import bartlett, etiqueta_kmo, kmo
+
+    s = pd.read_csv(SAPA_LIMPIO)
+    r_pares = correlaciones(s, ITEMS_BIG5).to_numpy()
+    npares = n_por_pares(s, ITEMS_BIG5).to_numpy()
+    n_ef = n_armonica(npares)
+    pd_ok, vp_min = es_definida_positiva(r_pares)
+    r = r_pares if pd_ok else suavizar(r_pares)
+    cambio = float(np.abs(r - r_pares).max())
+    pd.DataFrame(r, index=ITEMS_BIG5, columns=ITEMS_BIG5).to_csv(DATOS_PROCESADOS / "r_sapa.csv")
+
+    k, msa = kmo(r)
+    # El KMO usa la inversa de R; con una matriz por pares casi singular no es estable.
+    sensibilidad_kmo = {f"{piso:g}": round(kmo(suavizar(r_pares, piso=piso))[0], 3) for piso in (1e-10, 1e-3, 1e-2, 5e-2)}
+    chi2, gl, p = bartlett(r, int(round(n_ef)))
+    vp = valores_propios(r)
+    azar, _ = paralelo(int(round(n_ef)), 50, iteraciones=100)
+    k_map, _ = map_velicer(r)
+    k_codo = int(np.argmax(vp[1:10] / vp[2:11])) + 2
+
+    patron, phi, h2, it = _resolver(r, 5, "promax")
+    res = _resumen_cargas(patron)
+    big5 = pd.read_csv(DATOS_PROCESADOS / "cargas_big5_promax.csv", index_col=0)[patron.columns]
+    tucker = congruencia(big5.to_numpy(), patron.to_numpy())
+    patron.round(3).assign(h2=np.round(h2, 3)).join(res).to_csv(DATOS_PROCESADOS / "cargas_sapa_promax.csv")
+    r_big5 = pd.read_csv(DATOS_PROCESADOS / "r_big5.csv", index_col=0).to_numpy()
+    tri = np.triu_indices(50, 1)
+
+    resultados.guardar("replicacion_sapa", {
+        "n_efectivo_armonica": n_ef,
+        "definida_positiva": bool(pd_ok), "valor_propio_min": vp_min,
+        "suavizada": not pd_ok, "cambio_max_por_suavizado": cambio,
+        "kmo": k, "kmo_confiable": False, "kmo_sensibilidad_piso": sensibilidad_kmo,
+        "negativos": int((np.linalg.eigvalsh(r_pares) < 0).sum()),
+        "bartlett_chi2": chi2, "bartlett_gl": gl, "bartlett_p": p,
+        "r_entre_muestras": float(np.corrcoef(r_big5[tri], r[tri])[0, 1]),
+        "valores_propios": vp[:15].round(4), "azar_p95": azar[:15].round(4),
+        "kaiser": kaiser(vp), "paralelo": cuantos_superan(vp, azar), "map": k_map, "codo": k_codo,
+        "iteraciones": it, "heywood": bool((h2 >= 1).any()),
+        "n_items_ok": int(res.ok.sum()), "n_items_en_su_rasgo": int(res.en_su_rasgo.sum()),
+        "items_no_ok": {i: {"carga_propia": round(float(res.loc[i, "carga_propia"]), 3),
+                            "factor_principal": res.loc[i, "factor_principal"], "texto": ITEMS_ES[i]}
+                        for i in res.index[~res.ok]},
+        "comunalidad_media": float(h2.mean()),
+        "phi": phi.round(3).to_dict(),
+        "tucker": dict(zip(patron.columns, tucker.round(3))),
+        "tucker_min": float(tucker.min()), "tucker_media": float(tucker.mean()),
+        "ajuste": resumen_ajuste(r, patron.to_numpy(), phi.to_numpy()),
+    })
+    graficas.scree(vp, azar, {"codo del scree": k_codo, "MAP de Velicer": k_map,
+                              "paralelo": cuantos_superan(vp, azar), "Kaiser": kaiser(vp)}, 5, nombre="fig_scree_sapa")
+    graficas.cargas(patron, f"{int(res.ok.sum())}/50", nombre="fig_cargas_sapa", titulo="cargas factoriales · SAPA")
+    graficas.comparacion(big5, patron, tucker)
+    print(f"n efectivo (armónica) = {n_ef:.0f}; PD = {pd_ok} (valor propio mínimo {vp_min:.4f}); cambio por suavizado {cambio:.4f}")
+    print(f"KMO (no confiable) según piso: {sensibilidad_kmo}; Bartlett chi2 = {chi2:,.0f}; r entre muestras = {np.corrcoef(r_big5[tri], r[tri])[0, 1]:.3f}")
+    print(f"Valores propios: {np.round(vp[:8], 2)}; Kaiser {kaiser(vp)}, paralelo {cuantos_superan(vp, azar)}, MAP {k_map}, codo {k_codo}")
+    print(f"Ítems ok {int(res.ok.sum())}/50; no ok: {dict((i, round(float(res.loc[i, 'carga_propia']), 2)) for i in res.index[~res.ok])}")
+    print("Tucker:", dict(zip(patron.columns, tucker.round(3))))
+    print("Phi SAPA:\n", phi.round(2).to_string())
+
+
+BLOQUES = {"1": bloque1, "2": bloque2, "3": bloque3, "4": bloque4, "5": bloque5, "6": bloque6}
 
 if __name__ == "__main__":
     for b in sys.argv[1:] or BLOQUES:
