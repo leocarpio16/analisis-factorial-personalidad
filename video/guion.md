@@ -91,7 +91,7 @@ Sin voz. Música entra.
 ### E09 · ¿Hay algo que buscar? (4:10 – 4:45)
 > ¿Las preguntas se contestan en grupos? Mira la matriz de correlaciones. Cada punto es una pareja de preguntas.
 > Cinco bloques.
-> Las preguntas del mismo rasgo correlacionan cero punto treinta y seis. Las de rasgos distintos, apenas cero punto cero nueve.
+> Las preguntas del mismo rasgo correlacionan cero punto treinta y cinco. Las de rasgos distintos, apenas cero punto cero nueve.
 > La prueba de Bartlett descarta que no haya relación.
 > Y el índice **KMO** compara las correlaciones con las parciales: cero punto noventa y uno.
 > Maravilloso, según Kaiser. Sí hay algo que buscar.

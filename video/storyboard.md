@@ -7,7 +7,7 @@ Recurso base: **cuadrícula de puntos en perspectiva** que se pierde en el horiz
 |---|---|---|---|---|---|
 | E00 Carátula | 0:00–0:04 | Pantalla blanca con la cuadrícula de puntos. Texto en mono: UNAM · FES Acatlán · Análisis Multivariado. Título en serif itálica, nombre y profesor | — | — | — |
 | E01 Una respuesta | 0:04–0:30 | Una **esfera negra** con sombra suave cae sobre la cuadrícula. Junto a ella, la escala 1–5 y la pregunta en mono. Con cada pregunta nueva aparece otra esfera que sube a la misma altura | `4` / respuesta | — | — |
-| E02 Correlación | 0:30–1:00 | La cámara se eleva. Aparecen 50 esferas pequeñas revueltas (las preguntas). Una línea fina une dos que "suben y bajan juntas" y se acercan. Luego todas se reacomodan en **5 grupos** | `0.36` / r promedio | *correlación* | — |
+| E02 Correlación | 0:30–1:00 | La cámara se eleva. Aparecen 50 esferas pequeñas revueltas (las preguntas). Una línea fina une dos que "suben y bajan juntas" y se acercan. Luego todas se reacomodan en **5 grupos** | `0.35` / r promedio | *correlación* | — |
 | E03 Factor latente | 1:00–1:35 | Sobre cada grupo aparece un **círculo hueco** grande (el factor, invisible: solo contorno punteado). Flechas finas bajan del factor a cada pregunta | — | *factor latente* | — |
 | E04 Carga | 1:35–2:05 | Zoom a un grupo. Una flecha se alarga y junto a ella aparece el número. La esfera se divide en dos partes (rellena = comunalidad, hueca = unicidad) | `0.74` / carga · E7 | *carga* | — |
 | E05 Rotación | 2:05–2:40 | Plano 2D de cargas: puntos (preguntas) y dos **ejes** que giran hasta pasar por las nubes. Luego los ejes dejan de ser perpendiculares (oblicua) | ángulo de rotación | *rotación*, *oblicua* | — |

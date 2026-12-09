@@ -31,7 +31,7 @@ nb.cells = [
     md("## 6. ¿Aparecen los mismos rasgos con otras personas? (SAPA)"),
     code("pipeline.bloque6()\ndisplay(Image('figures/fig_replicacion.png', width=900))\ndisplay(Image('figures/fig_cargas_sapa.png', width=900))"),
     md("## 7. Conclusiones\n"
-       "1. **Sí, las preguntas se contestan en grupos.** Las del mismo rasgo correlacionan en promedio 0.36 y las de rasgos distintos 0.09; "
+       "1. **Sí, las preguntas se contestan en grupos.** Las del mismo rasgo correlacionan en promedio 0.35 y las de rasgos distintos 0.09; "
        "el KMO de 0.91 es \"maravilloso\". Vale la pena buscar qué hay detrás.\n"
        "2. **Hacen falta cinco rasgos.** Los criterios automáticos no coinciden (codo 5, MAP 6, paralelo 7, Kaiser 8), pero los factores "
        "que sobran no son rasgos nuevos: uno junta preguntas redactadas al revés y otro dos preguntas casi idénticas sobre vocabulario.\n"

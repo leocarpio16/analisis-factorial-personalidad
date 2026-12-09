@@ -26,3 +26,4 @@ documento/*.pdf
 !data/processed/mapa_items.csv
 !data/processed/descriptivos_items.csv
 !data/processed/resultados.json
+video/cola.txt
