@@ -379,7 +379,7 @@ class E13(Escena):
 
         # Repetí todo: 49/50
         self.hasta(t_frase(self.eid, 5))
-        self.play(FadeOut(VGroup(barras, cero, etq0, tv, ncambio, kmo)), run_time=0.5)
+        self.play(FadeOut(VGroup(barras, cero, etq0, tv, ncambio, kmo, titulo)), run_time=0.5)
         n49 = numero_grande(f"{SP['n_items_ok']}/50", "en su rasgo\ncodo y MAP = 5", 90).move_to([1.6, 3.4, 0], aligned_edge=UL)
         self.play(FadeIn(n49), run_time=0.5)
 
@@ -398,7 +398,7 @@ class E13(Escena):
                 p = ejes.c2p(CARGAS.loc[it, rasgo], CARGAS_SAPA.loc[it, rasgo])
                 pts.add(bolita(p, 0.05, NEGRO) if propio else
                         Circle(radius=0.035, stroke_color=GRIS, stroke_width=0.8).move_to(p))
-        self.play(FadeOut(titulo), Create(ejes), Create(diag), FadeIn(lx), FadeIn(ly), run_time=0.7)
+        self.play(Create(ejes), Create(diag), FadeIn(lx), FadeIn(ly), run_time=0.7)
         self.play(FadeIn(pts, lag_ratio=0.004), run_time=2.0)
 
         self.hasta(t_frase(self.eid, 6) + 2.5)

@@ -146,7 +146,7 @@ class E04(Escena):
         e7 = filas["E7"]
         resto = VGroup(*[filas[it] for it in items if it != "E7"])
         c7 = CARGAS.loc["E7", "Extraversión"]
-        n = numero_grande(f"{c7:.2f}", "carga · E7", 110).move_to([4.4, 1.35, 0], aligned_edge=UL)
+        n = numero_grande(f"{c7:.2f}", "carga · E7", 110).move_to([3.85, 1.35, 0], aligned_edge=UL)
         self.play(resto.animate.set_opacity(0.2), e7[2].animate.set_color(NEGRO), FadeIn(n), run_time=0.8)
         kw = self.clave("carga")
 
