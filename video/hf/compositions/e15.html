@@ -1,0 +1,68 @@
+<template>
+  <style>
+    #e15-canvas { position: absolute; inset: 0; width: 1920px; height: 1080px; }
+    #e15-negro { position: absolute; inset: 0; background: #000; }
+    #e15-blanco { position: absolute; inset: 0; background: #fff; }
+    .e15-tag { position: absolute; left: 0; top: 0; will-change: transform; }
+    .e15-tag .af-num { font-size: 130px; }
+    .e15-tag .af-mono { font-size: 28px; margin-top: 8px; }
+    #e15-cred { position: absolute; left: 0; right: 0; bottom: 50px; text-align: center; font-size: 28px; line-height: 1.5; }
+  </style>
+
+  <div id="root" data-composition-id="e15" data-width="1920" data-height="1080" data-start="0" data-duration="11.794">
+    <canvas id="e15-canvas" width="1920" height="1080" data-layout-ignore></canvas>
+    <div id="e15-cinco" class="af-dato clip" data-start="1.2" data-duration="5.2"><div id="e15-cinco-in"><div class="af-num">5</div><div class="af-mono">rasgos · de 50 preguntas y 42,722 personas</div></div></div>
+    <div id="e15-tag" class="e15-tag clip" data-start="8.5" data-duration="3.294"><div id="e15-tag-in"><div class="af-num">4</div><div class="af-mono">una sola respuesta</div></div></div>
+    <div id="e15-cred" class="af-mono af-gris clip" data-start="5.6" data-duration="6.194"><div id="e15-cred-in">Datos: Open Psychometrics · SAPA-Project (Condon y Revelle, 2015)<br />github.com/leocarpio16/analisis-factorial-personalidad</div></div>
+    <div id="e15-negro" class="clip" data-start="0" data-duration="1.2"></div>
+  </div>
+
+  <script>
+    (function () {
+      const A = AF, ID = "e15";
+      const F = [0, 1, 2].map((i) => A.frase("E15", i));
+      const DUR = A.T.dur.E15;
+      const st = A.escenario(document.getElementById("e15-canvas"));
+      const R = 0.42, U = 0.62;
+      const P = [0, 1, 2, 3, 4].map((k) => { const a = Math.PI / 2 + k * 2 * Math.PI / 5; return [2.6 * Math.cos(a), 2.6 * Math.sin(a)]; });
+      const esf = P.map(() => { const m = A.esfera(R); st.scene.add(m); return m; });
+      const caen = P.map((_, k) => F[0] + 0.2 + k * 0.22);
+      // Regla de 1 a 5, como en la primera escena
+      const v = [new THREE.Vector3(0, 0, 0), new THREE.Vector3(0, 0, 5 * U)];
+      for (let k = 1; k <= 5; k++) v.push(new THREE.Vector3(-0.1, 0, k * U), new THREE.Vector3(0.1, 0, k * U));
+      const regla = new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(v), new THREE.LineBasicMaterial({ color: 0x111111, transparent: true, opacity: 0 }));
+      st.scene.add(regla);
+      const tag = document.getElementById("e15-tag");
+
+      function dibuja(t) {
+        st.orbita(-0.32 + 0.02 * t, 13.5, 4.3, [0, 0, 1.6]);
+        const junta = A.muySuave((t - (F[1] + 0.3)) / 1.6);
+        const sube = A.suave((t - (F[2] - 0.2)) / 1.1);
+        esf.forEach((m, k) => {
+          const u = (t - caen[k]) / 0.9;
+          const z = u < 0 ? 30 : u < 1 ? A.lerp(7, 0, A.rebote(u)) : 0;
+          const x = A.lerp(P[k][0], 0, junta), y = A.lerp(P[k][1], 0, junta);
+          // Al juntarse, cuatro se funden en la primera
+          const s = k === 0 ? 1 : 1 - A.suave((junta - 0.75) / 0.25);
+          m.visible = t >= caen[k] && s > 0.001;
+          m.scale.setScalar(Math.max(s, 0.0001));
+          m.position.set(x, y, R + z + (k === 0 ? sube * (4 * U - R) : 0));
+        });
+        regla.material.opacity = 0.9 * A.rampa(t, F[2] - 0.6, 0.5);
+        st.pinta();
+        const e = esf[0].position, [sx, sy] = st.pantalla(e.x, e.y, e.z);
+        tag.style.transform = `translate(${sx + 92}px, ${sy - 84}px)`;
+      }
+      A.alBuscar("E15", dibuja);
+      dibuja(0);
+
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#e15-negro", { opacity: 1 }, { opacity: 0, duration: 1.0, ease: "power1.inOut" }, 0.1);
+      tl.fromTo("#e15-cinco-in", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.5, ease: "power2.out" }, 1.25);
+      tl.to("#e15-cinco-in", { opacity: 0, duration: 0.4 }, F[1] + 0.9);
+      tl.fromTo("#e15-tag-in", { opacity: 0, x: -10 }, { opacity: 1, x: 0, duration: 0.4, ease: "power2.out" }, F[2] + 0.5);
+      tl.fromTo("#e15-cred-in", { opacity: 0 }, { opacity: 1, duration: 0.5 }, 5.65);
+      window.__timelines[ID] = tl;
+    })();
+  </script>
+</template>

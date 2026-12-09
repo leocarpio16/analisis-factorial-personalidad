@@ -60,8 +60,9 @@ for _ in range(40):
         break
     h2 = nuevo
 
-# Valores propios más pequeños de la matriz SAPA sin suavizar (para mostrar los negativos).
-vp_sapa_crudo = np.sort(np.linalg.eigvalsh(r_sapa))[:6]
+# Valores propios más pequeños de la matriz SAPA por pares, antes de suavizar (r_sapa.csv ya está suavizada).
+sapa = pd.read_csv(PROC / "sapa_limpio.csv")
+vp_sapa_crudo = np.sort(np.linalg.eigvalsh(sapa[ITEMS].corr(min_periods=1).to_numpy()))[:6]
 
 ext, rep, sup, nf = R["extraccion_big5"], R["replicacion_sapa"], R["supuestos_big5"], R["n_factores_big5"]
 iu = np.triu_indices(50, 1)

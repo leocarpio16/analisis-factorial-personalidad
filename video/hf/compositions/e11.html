@@ -1,0 +1,82 @@
+<template>
+  <style>
+    #e11-svg { position: absolute; left: 0; top: 0; }
+    .e11-r { position: absolute; font-size: 30px; width: 60px; text-align: right; }
+    .e11-c { position: absolute; font-size: 28px; width: 320px; text-align: center; }
+    #e11-cont { position: absolute; left: 150px; top: 100px; }
+    #e11-cont .af-num { font-size: 150px; }
+    #e11-cont .af-mono { font-size: 28px; margin-top: 10px; }
+    #e11-a4 { min-width: 0; }
+    #e11-a4 .af-mono { max-width: 560px; }
+    #e11-nadie { position: absolute; left: 0; right: 0; top: 250px; text-align: center; font-size: 60px; }
+    #e11-debil { bottom: 70px; }
+  </style>
+
+  <div id="root" data-composition-id="e11" data-width="1920" data-height="1080" data-start="0" data-duration="37.162">
+    <div id="e11-plano" class="af-plano"></div>
+    <svg id="e11-svg" width="1920" height="1080" viewBox="0 0 1920 1080" data-layout-ignore>
+      <rect x="140" y="380" width="1660" height="520" fill="#fff" opacity="0.85" />
+      <g id="e11-celdas"></g>
+      <g id="e11-bloques"></g>
+      <g id="e11-marcas"></g>
+    </svg>
+    <div id="e11-rot"></div>
+    <div id="e11-cont" class="clip" data-start="13.4" data-duration="23.762"><div id="e11-cont-in"><div class="af-num"><span id="e11-k">0</span>/50</div><div class="af-mono">preguntas con carga &gt; 0.40 en su rasgo</div></div></div>
+    <div id="e11-a4" class="af-dato clip" data-start="19.7" data-duration="17.462"><div id="e11-a4-in"><div class="af-num">0.82</div><div class="af-mono">A4 · «me identifico con lo que sienten los demás»</div></div></div>
+    <div id="e11-nadie" class="af-serif clip" data-start="9.9" data-duration="3.4"><div id="e11-nadie-in">nadie le dijo qué preguntas iban juntas</div></div>
+    <div id="e11-debil" class="af-pie af-mono af-gris clip" data-start="25.8" data-duration="11.362"><div id="e11-debil-in">las más débiles · N4 0.32 · A10 0.34 · O9 0.34 · también caen en su rasgo</div></div>
+  </div>
+
+  <script>
+    (function () {
+      const A = AF, D = AFD, ID = "e11";
+      const F = [0, 1, 2, 3, 4, 5].map((i) => A.frase("E11", i));
+      const DUR = A.T.dur.E11;
+      const NS = "http://www.w3.org/2000/svg";
+      const mk = (tag, attrs, padre) => { const e = document.createElementNS(NS, tag); Object.entries(attrs).forEach(([k, v]) => e.setAttribute(k, v)); padre.append(e); return e; };
+      const X0 = 260, DX = 28, Y0 = 440, DY = 96;
+      const cx = (j) => X0 + j * DX + Math.floor(j / 10) * 12, cy = (k) => Y0 + k * DY;
+      const cel = document.getElementById("e11-celdas");
+      for (let k = 0; k < 5; k++) {
+        const fila = mk("g", { id: `e11-f${k}` }, cel);
+        for (let j = 0; j < 50; j++) {
+          const l = D.cargas[j][k], propio = Math.floor(j / 10) === k;
+          const r = Math.max(2.5, Math.abs(l) * 19);
+          mk("circle", { cx: cx(j), cy: cy(k), r, fill: Math.abs(l) >= 0.3 ? "#111" : "#b5b5b5", class: `e11-p${k}`, opacity: 0 }, fila);
+        }
+      }
+      const bl = document.getElementById("e11-bloques");
+      for (let k = 0; k < 5; k++) {
+        mk("rect", { x: cx(k * 10) - 20, y: cy(k) - 34, width: 9 * DX + 40, height: 68, rx: 34, fill: "none", stroke: "#111", "stroke-width": 3,
+          pathLength: 1, "stroke-dasharray": 1, "stroke-dashoffset": 1, id: `e11-b${k}` }, bl);
+      }
+      const mc = document.getElementById("e11-marcas");
+      const marca = (item, k, id) => { const j = D.items.indexOf(item); mk("circle", { id, cx: cx(j), cy: cy(k), r: 30, fill: "none", stroke: "#111", "stroke-width": 3, opacity: 0 }, mc); };
+      marca("A4", 2, "e11-mA4"); marca("N4", 1, "e11-mN4"); marca("A10", 2, "e11-mA10"); marca("O9", 4, "e11-mO9");
+      const rot = document.getElementById("e11-rot");
+      D.rasgos.forEach((n, k) => {
+        const a = document.createElement("div"); a.className = "e11-r af-mono"; a.textContent = "ENACO"[k];
+        a.style.left = `${X0 - 110}px`; a.style.top = `${cy(k) - 18}px`; rot.append(a);
+        const b = document.createElement("div"); b.className = "e11-c af-mono af-gris"; b.textContent = `${"ENACO"[k]}1 – ${"ENACO"[k]}10`;
+        b.style.left = `${cx(k * 10) + 4.5 * DX - 160}px`; b.style.top = `${cy(4) + 60}px`; rot.append(b);
+      });
+
+      const tl = gsap.timeline({ paused: true });
+      const aparece = (s, at) => tl.fromTo(s, { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.5, ease: "power2.out" }, at);
+      tl.fromTo("#e11-plano", { x: 0 }, { x: -48, duration: DUR, ease: "none" }, 0);
+      tl.fromTo("#e11-rot", { opacity: 0 }, { opacity: 1, duration: 0.5 }, F[0]);
+      for (let k = 0; k < 5; k++) tl.to(`.e11-p${k}`, { attr: { opacity: 1 }, duration: 0.18, stagger: 0.016 }, F[0] + 0.5 + k * 0.8);
+      for (let k = 0; k < 5; k++) tl.to(`#e11-b${k}`, { attr: { "stroke-dashoffset": 0 }, duration: 0.6, ease: "power2.out" }, F[1] + 0.4 + k * 0.35);
+      aparece("#e11-nadie-in", F[2]);
+      aparece("#e11-cont-in", F[3]);
+      const est = { k: 0 }, kEl = document.getElementById("e11-k");
+      tl.fromTo(est, { k: 0 }, { k: D.n.items_ok, duration: 2.4, ease: "power1.out", onUpdate: () => { kEl.textContent = Math.round(est.k); } }, F[3] + 0.3);
+      tl.fromTo("#e11-mA4", { attr: { opacity: 0, r: 60 } }, { attr: { opacity: 1, r: 30 }, duration: 0.6, ease: "power2.out" }, F[4]);
+      aparece("#e11-a4-in", F[4] + 0.3);
+      ["#e11-mN4", "#e11-mA10", "#e11-mO9"].forEach((s, i) => tl.fromTo(s, { attr: { opacity: 0, r: 60 } }, { attr: { opacity: 1, r: 30 }, duration: 0.6, ease: "power2.out" }, F[5] + 0.3 + i * 0.4));
+      tl.to("#e11-mA4", { attr: { opacity: 0.25 }, duration: 0.4 }, F[5]);
+      aparece("#e11-debil-in", F[5] + 0.2);
+      window.__timelines[ID] = tl;
+    })();
+  </script>
+</template>

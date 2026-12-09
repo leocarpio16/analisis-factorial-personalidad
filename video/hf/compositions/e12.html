@@ -1,0 +1,75 @@
+<template>
+  <style>
+    #e12-svg { position: absolute; left: 0; top: 0; }
+    .e12-n { position: absolute; font-size: 30px; width: 300px; text-align: center; }
+    #e12-dato { min-width: 0; }
+    #e12-dato .af-mono { max-width: 440px; }
+    #e12-pie { bottom: 60px; }
+    #e12-preg { position: absolute; left: 0; right: 0; top: 60px; text-align: center; font-size: 40px; }
+    #e12-ley { position: absolute; left: 120px; top: 120px; font-size: 28px; line-height: 1.6; }
+  </style>
+
+  <div id="root" data-composition-id="e12" data-width="1920" data-height="1080" data-start="0" data-duration="22.57">
+    <div id="e12-plano" class="af-plano"></div>
+    <svg id="e12-svg" width="1920" height="1080" viewBox="0 0 1920 1080" data-layout-ignore>
+      <g id="e12-lineas"></g>
+      <g id="e12-nodos"></g>
+    </svg>
+    <div id="e12-nombres"></div>
+    <div id="e12-ley" class="af-mono clip" data-start="0.9" data-duration="21.67"><div id="e12-ley-in">—— positiva<br />- - - negativa<br /><span class="af-gris">grosor = |φ|</span></div></div>
+    <div id="e12-preg" class="af-mono clip" data-start="0.5" data-duration="4.1"><div id="e12-preg-in">¿los rasgos son independientes?</div></div>
+    <div id="e12-dato" class="af-dato clip" data-start="4.7" data-duration="17.87"><div id="e12-dato-in"><div class="af-num">−0.31</div><div class="af-mono">φ · neuroticismo con extraversión</div></div></div>
+    <div id="e12-pie" class="af-pie af-mono af-gris clip" data-start="13.7" data-duration="8.87"><div id="e12-pie-in">relacionados, pero distintos · varimax da casi lo mismo (congruencia ≥ 0.97)</div></div>
+  </div>
+
+  <script>
+    (function () {
+      const A = AF, D = AFD, ID = "e12";
+      const F = [0, 1, 2, 3].map((i) => A.frase("E12", i));
+      const DUR = A.T.dur.E12;
+      const NS = "http://www.w3.org/2000/svg";
+      const mk = (tag, attrs, padre) => { const e = document.createElementNS(NS, tag); Object.entries(attrs).forEach(([k, v]) => e.setAttribute(k, v)); padre.append(e); return e; };
+      const C = [900, 560], RR = 330, RN = 46;
+      const P = [0, 1, 2, 3, 4].map((k) => { const a = -Math.PI / 2 + k * 2 * Math.PI / 5; return [C[0] + RR * Math.cos(a), C[1] + RR * Math.sin(a)]; });
+      const lin = document.getElementById("e12-lineas"), nod = document.getElementById("e12-nodos");
+      const pares = [];
+      for (let a = 0; a < 5; a++) for (let b = a + 1; b < 5; b++) {
+        const phi = D.phi[a][b];
+        const attrs = { id: `e12-l${a}${b}`, x1: P[a][0], y1: P[a][1], x2: P[b][0], y2: P[b][1], stroke: "#111",
+          "stroke-width": Math.abs(phi) * 34, "stroke-linecap": phi < 0 ? "butt" : "round", opacity: 0 };
+        if (phi < 0) attrs["stroke-dasharray"] = "16 12";
+        mk("line", attrs, lin); pares.push(`#e12-l${a}${b}`);
+      }
+      P.forEach(([x, y], k) => mk("circle", { id: `e12-n${k}`, cx: x, cy: y, r: RN, fill: "#111", opacity: 0 }, nod));
+      const nom = document.getElementById("e12-nombres");
+      const nombres = ["extraversión", "neuroticismo", "amabilidad", "responsabilidad", "apertura"];
+      P.forEach(([x, y], k) => {
+        const d = document.createElement("div"); d.className = "e12-n af-mono"; d.id = `e12-t${k}`; d.textContent = nombres[k];
+        const dy = y < C[1] - 50 ? -100 : 62;
+        d.style.left = `${x - 150}px`; d.style.top = `${y + dy}px`; nom.append(d);
+      });
+
+      const tl = gsap.timeline({ paused: true });
+      const aparece = (s, at) => tl.fromTo(s, { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.5, ease: "power2.out" }, at);
+      tl.fromTo("#e12-plano", { x: 0 }, { x: -40, duration: DUR, ease: "none" }, 0);
+      aparece("#e12-preg-in", F[0]);
+      tl.to("#e12-preg-in", { opacity: 0, duration: 0.3 }, F[1] - 0.3);
+      for (let k = 0; k < 5; k++) {
+        tl.fromTo(`#e12-n${k}`, { attr: { opacity: 0, r: 0 } }, { attr: { opacity: 1, r: RN }, duration: 0.5, ease: "back.out(2)" }, F[0] + 0.4 + k * 0.2);
+        tl.fromTo(`#e12-t${k}`, { opacity: 0 }, { opacity: 1, duration: 0.4 }, F[0] + 0.6 + k * 0.2);
+      }
+      pares.forEach((s, i) => tl.to(s, { attr: { opacity: 1 }, duration: 0.4 }, F[0] + 1.6 + i * 0.15));
+      aparece("#e12-ley-in", F[0] + 1.6);
+      // Neuroticismo contra extraversión y responsabilidad
+      const foco = (lista, at) => {
+        pares.forEach((s) => tl.to(s, { attr: { opacity: lista.includes(s) ? 1 : 0.15 }, duration: 0.5 }, at));
+      };
+      foco(["#e12-l01", "#e12-l13"], F[1]);
+      aparece("#e12-dato-in", F[1] + 0.3);
+      foco(["#e12-l02", "#e12-l23"], F[2]);
+      foco(pares, F[3]);
+      aparece("#e12-pie-in", F[3] + 0.4);
+      window.__timelines[ID] = tl;
+    })();
+  </script>
+</template>

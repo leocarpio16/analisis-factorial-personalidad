@@ -1,0 +1,144 @@
+<template>
+  <style>
+    #e13-svg { position: absolute; left: 0; top: 0; }
+    .e13-col { position: absolute; left: 1130px; }
+    .e13-col .af-num { font-size: 120px; }
+    .e13-col .af-mono { font-size: 28px; margin-top: 8px; }
+    #e13-d1 { top: 240px; }
+    #e13-d2 { top: 520px; }
+    #e13-d3 { top: 300px; }
+    #e13-d4 { top: 230px; }
+    #e13-d5 { top: 520px; }
+    #e13-d6 { top: 250px; }
+    .e13-eje { position: absolute; font-size: 28px; }
+    #e13-kmo { position: absolute; left: 1130px; top: 230px; font-size: 32px; line-height: 1.5; }
+    #e13-fin { position: absolute; left: 0; right: 0; bottom: 70px; text-align: center; font-size: 76px; }
+    .e13-tk { position: absolute; left: 150px; font-size: 30px; width: 300px; }
+    .e13-tv { position: absolute; font-size: 30px; }
+  </style>
+
+  <div id="root" data-composition-id="e13" data-width="1920" data-height="1080" data-start="0" data-duration="56.89">
+    <div id="e13-plano" class="af-plano"></div>
+    <svg id="e13-svg" width="1920" height="1080" viewBox="0 0 1920 1080" data-layout-ignore>
+      <g id="e13-rej"></g>
+      <g id="e13-vp"></g>
+      <g id="e13-disp"></g>
+      <g id="e13-tuck"></g>
+    </svg>
+    <div id="e13-rot"></div>
+    <div id="e13-kw0" class="af-clave af-serif clip" data-start="0.5" data-duration="3.1"><div id="e13-kw0-in">la prueba de fuego</div></div>
+    <div id="e13-d1" class="e13-col clip" data-start="3.6" data-duration="7.1"><div id="e13-d1-in"><div class="af-num">86 %</div><div class="af-mono">de las respuestas faltan</div></div></div>
+    <div id="e13-d2" class="e13-col clip" data-start="3.6" data-duration="7.1"><div id="e13-d2-in"><div class="af-num">≈ 555</div><div class="af-mono">personas por pareja de preguntas</div></div></div>
+    <div id="e13-d3" class="e13-col clip" data-start="10.7" data-duration="11.8"><div id="e13-d3-in"><div class="af-num">−0.064</div><div class="af-mono">valor propio más pequeño</div></div></div>
+    <div id="e13-d3b" class="e13-col clip" style="top: 580px" data-start="17.9" data-duration="4.6"><div id="e13-d3b-in"><div class="af-num">0.017</div><div class="af-mono">cambio máximo al suavizar</div></div></div>
+    <div id="e13-kmo" class="af-mono clip" data-start="22.6" data-duration="5.4"><div id="e13-kmo-in">KMO = 0.08 <span class="af-gris">· no sirve aquí:<br />invierte una matriz casi singular</span></div></div>
+    <div id="e13-d4" class="e13-col clip" data-start="27.8" data-duration="4.8"><div id="e13-d4-in"><div class="af-num">0.96</div><div class="af-mono">r entre las dos muestras</div></div></div>
+    <div id="e13-d5" class="e13-col clip" data-start="32.7" data-duration="8.0"><div id="e13-d5-in"><div class="af-num">49/50</div><div class="af-mono">preguntas en su rasgo · codo y MAP = 5</div></div></div>
+    <div id="e13-kw" class="af-clave af-serif clip" data-start="41.4" data-duration="11.6"><div id="e13-kw-in">Tucker</div></div>
+    <div id="e13-d6" class="e13-col clip" data-start="41.0" data-duration="15.89"><div id="e13-d6-in"><div class="af-num">0.98</div><div class="af-mono">congruencia más baja</div></div></div>
+    <div id="e13-tk" class="clip" data-start="40.8" data-duration="16.09"></div>
+    <div id="e13-fin" class="af-serif clip" data-start="53.0" data-duration="3.89"><div id="e13-fin-in">Son los mismos cinco rasgos.</div></div>
+  </div>
+
+  <script>
+    (function () {
+      const A = AF, D = AFD, ID = "e13";
+      const F = [0, 1, 2, 3, 4, 5, 6, 7, 8].map((i) => A.frase("E13", i));
+      const DUR = A.T.dur.E13;
+      const NS = "http://www.w3.org/2000/svg";
+      const mk = (tag, attrs, padre) => { const e = document.createElementNS(NS, tag); Object.entries(attrs).forEach(([k, v]) => e.setAttribute(k, v)); padre.append(e); return e; };
+      const rot = document.getElementById("e13-rot");
+      const etq = (txt, x, y, grupo, cls = "") => { const d = document.createElement("div"); d.className = `e13-eje af-mono ${cls} e13-${grupo}`; d.textContent = txt; d.style.left = `${x}px`; d.style.top = `${y}px`; rot.append(d); };
+
+      // 1. Rejilla de SAPA: personas × preguntas, casi toda vacía
+      const rej = document.getElementById("e13-rej"), rnd = A.mulberry32(31);
+      const filas = 26;
+      for (let f = 0; f < filas; f++) {
+        const g = mk("g", { id: `e13-rf${f}`, opacity: 0 }, rej);
+        for (let c = 0; c < 40; c++) {
+          const lleno = rnd() > D.n.pct_faltante;
+          mk("circle", { cx: 170 + c * 22, cy: 260 + f * 24, r: lleno ? 7.5 : 2.5, fill: lleno ? "#111" : "#cfcfcf" }, g);
+        }
+      }
+      etq("40 preguntas (de 50) · 26 personas (de 23,030)", 170, 900, "rj", "af-gris");
+
+      // 2. Valores propios más pequeños: dos cruzan debajo de cero
+      const vpG = document.getElementById("e13-vp");
+      const vmin = D.vp_sapa_min, Y0v = 560, ESC = 2600, BX = 250, BW = 90;
+      mk("line", { x1: 180, y1: Y0v, x2: 980, y2: Y0v, stroke: "#111", "stroke-width": 2 }, vpG);
+      vmin.forEach((v, i) => {
+        const h = v * ESC;
+        mk("rect", { id: `e13-b${i}`, x: BX + i * 120, y: h >= 0 ? Y0v - h : Y0v, width: BW, height: Math.abs(h), fill: v < 0 ? "#111" : "#b5b5b5" }, vpG);
+      });
+      etq("0", 150, Y0v - 16, "vp");
+      etq("los 6 valores propios más pequeños de la matriz de SAPA", 180, 780, "vp", "af-gris");
+
+      // 3. Dispersión r BIG5 vs r SAPA (1,225 parejas)
+      const dsp = document.getElementById("e13-disp");
+      const SX = 200, SY = 880, SL = 640, rmin = -0.4, rmax = 0.8;
+      const sx = (r) => SX + SL * (r - rmin) / (rmax - rmin), sy = (r) => SY - SL * (r - rmin) / (rmax - rmin);
+      mk("rect", { x: SX, y: SY - SL, width: SL, height: SL, fill: "#fff", stroke: "#111", "stroke-width": 2 }, dsp);
+      mk("line", { x1: sx(rmin), y1: sy(rmin), x2: sx(rmax), y2: sy(rmax), stroke: "#9a9a9a", "stroke-width": 2, "stroke-dasharray": "8 8" }, dsp);
+      const lotes = 25;
+      for (let l = 0; l < lotes; l++) mk("g", { id: `e13-dl${l}`, opacity: 0 }, dsp);
+      D.parejas.forEach(([a, b], i) => mk("circle", { cx: sx(a), cy: sy(b), r: 4.5, fill: "#111", "fill-opacity": 0.55 }, document.getElementById(`e13-dl${i % lotes}`)));
+      etq("r en Open Psychometrics", SX + 150, SY + 18, "ds", "af-gris");
+      etq("r en SAPA", SX - 10, SY - SL - 46, "ds", "af-gris");
+
+      // 4. Congruencia de Tucker por rasgo (escala 0.80–1.00)
+      const tk = document.getElementById("e13-tuck"), tkt = document.getElementById("e13-tk");
+      const TX = 470, TW = 520, tx = (v) => TX + TW * (v - 0.8) / 0.2;
+      mk("line", { id: "e13-umbral", x1: tx(0.95), y1: 300, x2: tx(0.95), y2: 840, stroke: "#111", "stroke-width": 2.5, "stroke-dasharray": "10 8", opacity: 0 }, tk);
+      D.rasgos.forEach((n, k) => {
+        const y = 340 + k * 100, v = D.tucker[k];
+        mk("rect", { id: `e13-t${k}`, x: TX, y: y - 22, width: tx(v) - TX, height: 44, fill: "#111" }, tk);
+        const a = document.createElement("div"); a.className = "e13-tk af-mono"; a.textContent = n.toLowerCase(); a.style.top = `${y - 18}px`; a.id = `e13-tn${k}`; tkt.append(a);
+        const b = document.createElement("div"); b.className = "e13-tv af-mono"; b.textContent = v.toFixed(3); b.style.left = `${tx(v) + 16}px`; b.style.top = `${y - 18}px`; b.id = `e13-tv${k}`; tkt.append(b);
+      });
+      const um = document.createElement("div"); um.className = "e13-tv af-mono af-gris"; um.id = "e13-um"; um.textContent = "0.95 · mismo factor";
+      um.style.left = `${tx(0.95) - 140}px`; um.style.top = "860px"; tkt.append(um);
+
+      const tl = gsap.timeline({ paused: true });
+      const aparece = (s, at) => tl.fromTo(s, { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.5, ease: "power2.out" }, at);
+      const sale = (s, at) => tl.to(s, { opacity: 0, duration: 0.4 }, at);
+      tl.fromTo("#e13-plano", { x: 0 }, { x: -60, duration: DUR, ease: "none" }, 0);
+      aparece("#e13-kw0-in", F[0]);
+      // Rejilla
+      for (let f = 0; f < filas; f++) tl.to(`#e13-rf${f}`, { attr: { opacity: 1 }, duration: 0.25 }, F[1] + f * 0.07);
+      tl.fromTo(".e13-rj", { opacity: 0 }, { opacity: 1, duration: 0.4 }, F[1] + 1.0);
+      aparece("#e13-d1-in", F[1] + 0.6);
+      aparece("#e13-d2-in", F[1] + 3.6);
+      sale(["#e13-rej", ".e13-rj"], F[2] - 0.4);
+      // Valores propios
+      tl.fromTo(["#e13-vp", ".e13-vp"], { opacity: 0 }, { opacity: 1, duration: 0.5 }, F[2]);
+      vmin.forEach((v, i) => tl.fromTo(`#e13-b${i}`, { attr: { height: 0, y: Y0v } }, { attr: { height: Math.abs(v * ESC), y: v >= 0 ? Y0v - v * ESC : Y0v }, duration: 0.6, ease: "power2.out" }, F[2] + 0.3 + i * 0.25));
+      aparece("#e13-d3-in", F[2] + 2.0);
+      // Suavizado: los negativos suben a cero (y apenas por encima)
+      vmin.forEach((v, i) => { if (v < 0) tl.to(`#e13-b${i}`, { attr: { height: 6, y: Y0v - 6 }, fill: "#b5b5b5", duration: 1.4, ease: "power2.inOut" }, F[3] + 0.3); });
+      aparece("#e13-d3b-in", F[3] + 0.8);
+      sale(["#e13-vp", ".e13-vp", "#e13-d3-in", "#e13-d3b-in"], F[4] - 0.4);
+      // KMO y dispersión
+      aparece("#e13-kmo-in", F[4]);
+      tl.fromTo(["#e13-disp", ".e13-ds"], { opacity: 0 }, { opacity: 1, duration: 0.5 }, F[4] + 0.3);
+      for (let l = 0; l < lotes; l++) tl.to(`#e13-dl${l}`, { attr: { opacity: 1 }, duration: 0.3 }, F[4] + 1.5 + l * 0.14);
+      sale("#e13-kmo-in", F[4] + 5.0);
+      aparece("#e13-d4-in", F[4] + 5.3);
+      sale("#e13-d4-in", F[5] - 0.3);
+      aparece("#e13-d5-in", F[5] + 0.3);
+      sale(["#e13-disp", ".e13-ds", "#e13-d5-in"], F[6] - 0.4);
+      // Tucker
+      D.rasgos.forEach((_, k) => {
+        tl.fromTo(`#e13-t${k}`, { attr: { width: 0 } }, { attr: { width: tx(D.tucker[k]) - TX }, duration: 0.9, ease: "power2.out" }, F[6] + 0.3 + k * 0.3);
+        tl.fromTo(`#e13-tn${k}`, { opacity: 0 }, { opacity: 1, duration: 0.4 }, F[6] + 0.2 + k * 0.3);
+        tl.fromTo(`#e13-tv${k}`, { opacity: 0 }, { opacity: 1, duration: 0.4 }, F[6] + 0.9 + k * 0.3);
+      });
+      aparece("#e13-kw-in", A.clave("E13", "Tucker") - 0.2);
+      aparece("#e13-d6-in", F[6] + 2.2);
+      tl.to("#e13-umbral", { attr: { opacity: 1 }, duration: 0.5 }, F[7]);
+      tl.fromTo("#e13-um", { opacity: 0 }, { opacity: 1, duration: 0.5 }, F[7] + 0.2);
+      tl.to("#e13-kw-in", { opacity: 0, duration: 0.3 }, F[8] - 0.4);
+      aparece("#e13-fin-in", F[8]);
+      window.__timelines[ID] = tl;
+    })();
+  </script>
+</template>
