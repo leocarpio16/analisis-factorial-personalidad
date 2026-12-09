@@ -191,5 +191,199 @@
     "codo": 5,
     "var_explicada_5_pc": 0.4548299966309962,
     "iteraciones": 100
+  },
+  "extraccion_big5": {
+    "metodo": "ejes principales iterados + promax (power 4)",
+    "iteraciones": 11,
+    "heywood": false,
+    "n_items_ok": 47,
+    "n_items_en_su_rasgo": 50,
+    "items_no_ok": {
+      "N4": {
+        "carga_propia": 0.316,
+        "factor_principal": "Neuroticismo",
+        "texto": "Rara vez me siento triste."
+      },
+      "A10": {
+        "carga_propia": 0.342,
+        "factor_principal": "Amabilidad",
+        "texto": "Hago que la gente se sienta a gusto."
+      },
+      "O9": {
+        "carga_propia": 0.338,
+        "factor_principal": "Apertura",
+        "texto": "Dedico tiempo a reflexionar."
+      }
+    },
+    "n_cruzadas": 0,
+    "carga_max": {
+      "item": "A4",
+      "valor": 0.8164624032933939,
+      "texto": "Me identifico con lo que sienten los demás."
+    },
+    "carga_min_propia": {
+      "item": "N4",
+      "valor": 0.31640075183985716,
+      "texto": "Rara vez me siento triste."
+    },
+    "comunalidad_media": 0.3964008798207769,
+    "comunalidad_min": 0.14173851884560945,
+    "comunalidad_min_item": "N4",
+    "varianza_comun": 0.3964008798207769,
+    "ss_cargas": {
+      "Extraversión": 4.909,
+      "Neuroticismo": 4.661,
+      "Amabilidad": 3.774,
+      "Responsabilidad": 3.299,
+      "Apertura": 3.155
+    },
+    "phi": {
+      "Extraversión": {
+        "Extraversión": 1.0,
+        "Neuroticismo": -0.313,
+        "Amabilidad": 0.273,
+        "Responsabilidad": 0.108,
+        "Apertura": 0.157
+      },
+      "Neuroticismo": {
+        "Extraversión": -0.313,
+        "Neuroticismo": 1.0,
+        "Amabilidad": -0.113,
+        "Responsabilidad": -0.31,
+        "Apertura": -0.061
+      },
+      "Amabilidad": {
+        "Extraversión": 0.273,
+        "Neuroticismo": -0.113,
+        "Amabilidad": 1.0,
+        "Responsabilidad": 0.227,
+        "Apertura": 0.16
+      },
+      "Responsabilidad": {
+        "Extraversión": 0.108,
+        "Neuroticismo": -0.31,
+        "Amabilidad": 0.227,
+        "Responsabilidad": 1.0,
+        "Apertura": 0.112
+      },
+      "Apertura": {
+        "Extraversión": 0.157,
+        "Neuroticismo": -0.061,
+        "Amabilidad": 0.16,
+        "Responsabilidad": 0.112,
+        "Apertura": 1.0
+      }
+    },
+    "phi_max": {
+      "par": [
+        "Neuroticismo",
+        "Extraversión"
+      ],
+      "valor": -0.3125435454060308
+    },
+    "congruencia_promax_varimax": {
+      "Extraversión": 0.978,
+      "Neuroticismo": 0.977,
+      "Amabilidad": 0.983,
+      "Responsabilidad": 0.976,
+      "Apertura": 0.99
+    },
+    "n_items_ok_varimax": 47,
+    "ajuste": {
+      "rmsr": 0.032311013970634433,
+      "pct_residuos_mayor_005": 0.07591836734693877
+    },
+    "soluciones_extra": {
+      "6": {
+        "factores_extra": {
+          "Factor 6": [
+            {
+              "item": "A1",
+              "carga": 0.337,
+              "texto": "Me preocupan poco los demás."
+            },
+            {
+              "item": "N2",
+              "carga": 0.319,
+              "texto": "Estoy relajado la mayor parte del tiempo."
+            },
+            {
+              "item": "N4",
+              "carga": 0.267,
+              "texto": "Rara vez me siento triste."
+            },
+            {
+              "item": "O1",
+              "carga": 0.258,
+              "texto": "Tengo un vocabulario amplio."
+            }
+          ]
+        },
+        "congruencia_con_5": {
+          "Extraversión": 0.992,
+          "Neuroticismo": 0.998,
+          "Amabilidad": 0.998,
+          "Responsabilidad": 0.999,
+          "Apertura": 0.999
+        },
+        "n_items_ok": 46
+      },
+      "7": {
+        "factores_extra": {
+          "Factor 6": [
+            {
+              "item": "N2",
+              "carga": 0.357,
+              "texto": "Estoy relajado la mayor parte del tiempo."
+            },
+            {
+              "item": "O4",
+              "carga": 0.347,
+              "texto": "No me interesan las ideas abstractas."
+            },
+            {
+              "item": "O2",
+              "carga": 0.326,
+              "texto": "Me cuesta entender ideas abstractas."
+            },
+            {
+              "item": "N4",
+              "carga": 0.296,
+              "texto": "Rara vez me siento triste."
+            }
+          ],
+          "Factor 7": [
+            {
+              "item": "O8",
+              "carga": 0.771,
+              "texto": "Uso palabras difíciles."
+            },
+            {
+              "item": "O1",
+              "carga": 0.762,
+              "texto": "Tengo un vocabulario amplio."
+            },
+            {
+              "item": "O7",
+              "carga": 0.333,
+              "texto": "Entiendo las cosas rápido."
+            },
+            {
+              "item": "C2",
+              "carga": -0.255,
+              "texto": "Dejo mis cosas tiradas."
+            }
+          ]
+        },
+        "congruencia_con_5": {
+          "Extraversión": 0.991,
+          "Neuroticismo": 0.995,
+          "Amabilidad": 0.997,
+          "Responsabilidad": 0.998,
+          "Apertura": 0.763
+        },
+        "n_items_ok": 42
+      }
+    }
   }
 }

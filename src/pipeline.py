@@ -178,7 +178,90 @@ def bloque4():
     print(f"Kaiser: {k_kaiser}; paralelo (componentes): {k_par}; paralelo (factores, SMC): {k_par_fa}; MAP: {k_map}; codo: {k_codo}")
 
 
-BLOQUES = {"1": bloque1, "2": bloque2, "3": bloque3, "4": bloque4}
+def _resolver(r, k, metodo="promax"):
+    from src.extraccion import ejes_principales, ordenar_por_rasgo, rotar
+    cargas0, h2, it = ejes_principales(r, k)
+    patron, phi = rotar(cargas0, metodo)
+    patron, phi = ordenar_por_rasgo(patron, phi)
+    return patron, phi, h2, it
+
+
+def _resumen_cargas(patron, corte=0.40):
+    """Para cada ítem: su factor principal, si es el de su rasgo y si carga >= corte."""
+    letras = [c[0] for c in patron.index]
+    nombres = list(patron.columns)
+    propio = [nombres[list(RASGOS).index(l)] for l in letras]
+    carga_propia = np.array([patron.loc[i, f] for i, f in zip(patron.index, propio)])
+    principal = patron.abs().idxmax(axis=1)
+    cruzadas = (patron.abs() >= 0.30).sum(axis=1) - (np.abs(carga_propia) >= 0.30)
+    return pd.DataFrame({"factor_propio": propio, "carga_propia": carga_propia,
+                         "factor_principal": principal, "en_su_rasgo": principal.to_numpy() == np.array(propio),
+                         "ok": (principal.to_numpy() == np.array(propio)) & (carga_propia >= corte),
+                         "cruzadas_030": cruzadas}, index=patron.index)
+
+
+def bloque5():
+    """Extracción BIG5: ejes principales + promax (5 factores), varimax y soluciones de 6 y 7."""
+    from src import graficas
+    from src.extraccion import congruencia, resumen_ajuste
+
+    r = pd.read_csv(DATOS_PROCESADOS / "r_big5.csv", index_col=0).to_numpy()
+    patron, phi, h2, it = _resolver(r, 5, "promax")
+    res = _resumen_cargas(patron)
+    tabla = patron.round(3).assign(h2=np.round(h2, 3), texto=[ITEMS_ES[c] for c in patron.index])
+    tabla.join(res).to_csv(DATOS_PROCESADOS / "cargas_big5_promax.csv")
+    pv, phiv, _, _ = _resolver(r, 5, "varimax")
+    pv.round(3).to_csv(DATOS_PROCESADOS / "cargas_big5_varimax.csv")
+    ajuste = resumen_ajuste(r, patron.to_numpy(), phi.to_numpy())
+
+    extras = {}
+    for k in (6, 7):
+        pk, phik, _, _ = _resolver(r, k, "promax")
+        extra = {}
+        for f in pk.columns[5:]:
+            top = pk[f].abs().sort_values(ascending=False).head(4).index
+            extra[f] = [{"item": i, "carga": round(float(pk.loc[i, f]), 3), "texto": ITEMS_ES[i]} for i in top]
+        extras[str(k)] = {"factores_extra": extra,
+                          "congruencia_con_5": dict(zip(pk.columns[:5], congruencia(pk.iloc[:, :5].to_numpy(), patron.to_numpy()).round(3))),
+                          "n_items_ok": int(_resumen_cargas(pk.iloc[:, :5]).ok.sum())}
+
+    tri = np.tril(phi.to_numpy(), -1)
+    i, j = np.unravel_index(np.argmax(np.abs(tri)), tri.shape)
+    mejor = res.carga_propia.idxmax()
+    peor = res.carga_propia.idxmin()
+    resultados.guardar("extraccion_big5", {
+        "metodo": "ejes principales iterados + promax (power 4)", "iteraciones": it,
+        "heywood": bool((h2 >= 1).any()),
+        "n_items_ok": int(res.ok.sum()), "n_items_en_su_rasgo": int(res.en_su_rasgo.sum()),
+        "items_no_ok": {i: {"carga_propia": round(float(res.loc[i, 'carga_propia']), 3),
+                            "factor_principal": res.loc[i, 'factor_principal'], "texto": ITEMS_ES[i]}
+                        for i in res.index[~res.ok]},
+        "n_cruzadas": int((res.cruzadas_030 > 0).sum()),
+        "carga_max": {"item": mejor, "valor": float(res.carga_propia.max()), "texto": ITEMS_ES[mejor]},
+        "carga_min_propia": {"item": peor, "valor": float(res.carga_propia.min()), "texto": ITEMS_ES[peor]},
+        "comunalidad_media": float(h2.mean()), "comunalidad_min": float(h2.min()),
+        "comunalidad_min_item": patron.index[int(np.argmin(h2))],
+        "varianza_comun": float(h2.sum() / len(h2)),
+        "ss_cargas": (patron**2).sum().round(3).to_dict(),
+        "phi": phi.round(3).to_dict(),
+        "phi_max": {"par": [phi.index[i], phi.columns[j]], "valor": float(tri[i, j])},
+        "congruencia_promax_varimax": dict(zip(patron.columns, congruencia(patron.to_numpy(), pv.to_numpy()).round(3))),
+        "n_items_ok_varimax": int(_resumen_cargas(pv).ok.sum()),
+        "ajuste": ajuste,
+        "soluciones_extra": extras,
+    })
+    graficas.cargas(patron, f"{int(res.ok.sum())}/50")
+    graficas.correlaciones_factores(phi)
+    print(f"Iteraciones {it}; Heywood {bool((h2 >= 1).any())}; ítems ok {int(res.ok.sum())}/50; "
+          f"varianza común {h2.mean():.3f}; RMSR {ajuste['rmsr']:.4f}")
+    print("No ok:", {i: round(float(res.loc[i, 'carga_propia']), 2) for i in res.index[~res.ok]})
+    print("Phi:\n", phi.round(2))
+    print("Congruencia promax-varimax:", congruencia(patron.to_numpy(), pv.to_numpy()).round(3))
+    for k, v in extras.items():
+        print(f"k={k}: ok {v['n_items_ok']}; extra:", {f: [(d['item'], d['carga']) for d in l] for f, l in v['factores_extra'].items()})
+
+
+BLOQUES = {"1": bloque1, "2": bloque2, "3": bloque3, "4": bloque4, "5": bloque5}
 
 if __name__ == "__main__":
     for b in sys.argv[1:] or BLOQUES:

@@ -56,3 +56,46 @@ def scree(vp, azar, criterios, k_elegido, nombre="fig_scree", mostrar=15):
     ax.text(mostrar, vp[0] * 0.98, "● datos reales\n○ azar (percentil 95)", ha="right", va="top", size=12,
             linespacing=1.8, color=e.GRIS)
     e.guardar(fig, nombre)
+
+
+def cargas(patron, n_ok, nombre="fig_cargas", titulo="cargas factoriales", etiqueta="ítems en su rasgo (≥ 0.40)"):
+    """Matriz de puntos factores × ítems: tamaño = |carga|, relleno = positiva, aro = negativa."""
+    fig = e.plt.figure(figsize=e.TAM)
+    ax = fig.add_axes([0.15, 0.12, 0.82, 0.56])
+    m = np.asarray(patron, dtype=float).T
+    nf, nc = m.shape
+    e.matriz_de_puntos(ax, m, None, None, max_tam=(1.0 * 0.82 * e.TAM[0] / nc * 72) ** 2)
+    ax.set_aspect("auto")
+    _separadores(ax, nc, horizontal=False)
+    ax.set_yticks(range(nf))
+    ax.set_yticklabels(list(patron.columns), size=13)
+    ax.set_xticks([4.5 + 10 * i for i in range(nc // 10)])
+    ax.set_xticklabels([f"ítems {l}" for l in RASGOS][: nc // 10], size=12)
+    e.titulo(fig, titulo, x=0.05, y=0.93)
+    e.numero_grande(fig, n_ok, etiqueta, x=0.95, y=0.93, ha="right", tam=72)
+    fig.text(0.05, 0.75, "● carga positiva   ○ carga negativa   tamaño = |carga|", size=12, color=e.GRIS)
+    e.guardar(fig, nombre)
+
+
+def correlaciones_factores(phi, nombre="fig_phi"):
+    """Triángulo inferior de Φ con puntos y valores."""
+    fig = e.plt.figure(figsize=e.TAM)
+    ax = fig.add_axes([0.2, 0.08, 0.42, 0.75])
+    m = np.asarray(phi, dtype=float)
+    k = m.shape[0]
+    tri = np.tril(m, -1)
+    e.matriz_de_puntos(ax, tri, None, None, max_tam=(0.62 * 0.42 * e.TAM[0] / k * 72) ** 2 * 1.6)
+    for i in range(k):
+        for j in range(i):
+            ax.text(j, i + 0.38, f"{m[i, j]:+.2f}", ha="center", va="top", size=12)
+    ax.set_xticks(range(k))
+    ax.set_xticklabels([n[:4] + "." for n in phi.columns], size=12)
+    ax.set_yticks(range(k))
+    ax.set_yticklabels(list(phi.index), size=13)
+    ax.set_xlim(-0.6, k - 1.4)
+    ax.set_ylim(k - 0.4, 0.6)
+    i, j = np.unravel_index(np.argmax(np.abs(tri)), tri.shape)
+    e.titulo(fig, "¿los rasgos van de la mano?", x=0.05, y=0.95)
+    e.numero_grande(fig, f"{m[i, j]:+.2f}", f"{phi.index[i]} · {phi.columns[j]}", x=0.68, y=0.62, ha="left", tam=72)
+    fig.text(0.68, 0.36, "correlación entre factores\n(rotación promax)", size=13, va="top", linespacing=1.8)
+    e.guardar(fig, nombre)
