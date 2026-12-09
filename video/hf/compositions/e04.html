@@ -7,7 +7,7 @@
     .e04-barra-t { position: absolute; font-size: 32px; white-space: nowrap; }
   </style>
 
-  <div id="root" data-composition-id="e04" data-width="1920" data-height="1080" data-start="0" data-duration="32.986">
+  <div id="root" data-composition-id="e04" data-width="1920" data-height="1080" data-start="0.000" data-duration="33.339">
     <div id="e04-plano" class="af-plano"></div>
     <svg id="e04-svg" width="1920" height="1080" viewBox="0 0 1920 1080" data-layout-ignore>
       <circle id="e04-factor" cx="220" cy="425" r="72" fill="none" stroke="#111" stroke-width="3" stroke-dasharray="10 8" />
@@ -19,10 +19,10 @@
     <div id="e04-etiquetas"></div>
     <div id="e04-nombre" class="af-mono">Extraversión</div>
 
-    <div id="e04-dato" class="af-dato clip" data-start="10.0" data-duration="22.986"><div id="e04-dato-in"><div class="af-num">0.74</div><div class="af-mono">carga · E7</div></div></div>
-    <div id="e04-kw" class="af-clave af-serif clip" data-start="14.8" data-duration="18.186"><div id="e04-kw-in">carga</div></div>
-    <div id="e04-t1" class="e04-barra-t af-mono clip" style="left: 160px; top: 772px" data-start="16.2" data-duration="16.786">comunalidad h² = 0.57</div>
-    <div id="e04-t2" class="e04-barra-t af-mono af-gris clip" style="left: 760px; top: 912px" data-start="24.2" data-duration="8.786">unicidad ψ = 0.43</div>
+    <div id="e04-dato" class="af-dato clip" data-start="10.024" data-duration="23.314"><div id="e04-dato-in"><div class="af-num">0.74</div><div class="af-mono">carga · E7</div></div></div>
+    <div id="e04-kw" class="af-clave af-serif clip" data-start="14.993" data-duration="18.346"><div id="e04-kw-in">carga</div></div>
+    <div id="e04-t1" class="e04-barra-t af-mono clip" style="left: 160px; top: 772px" data-start="16.132" data-duration="17.206">comunalidad h² = 0.57</div>
+    <div id="e04-t2" class="e04-barra-t af-mono af-gris clip" style="left: 760px; top: 912px" data-start="24.243" data-duration="9.096">unicidad ψ = 0.43</div>
   </div>
 
   <script>
@@ -73,7 +73,7 @@
       tl.to("#e04-l6", { attr: { "stroke-width": 5 }, duration: 0.6 }, F[2]);
       tl.fromTo("#e04-dato-in", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.5, ease: "power2.out" }, F[2] + 0.1);
       tl.fromTo("#e04-kw-in", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.5, ease: "power2.out" }, A.clave("E04", "carga") - 0.1);
-      tl.to("#e04-kw-in", { opacity: 0, duration: 0.3 }, F[3] - 0.3);
+      tl.to("#e04-kw-in", { opacity: 0, duration: 0.3 }, F[3] + 2.0);
       // Comunalidad y unicidad
       tl.fromTo("#e04-marco", { opacity: 0 }, { opacity: 1, duration: 0.4 }, F[3]);
       tl.fromTo("#e04-lleno", { attr: { width: 0 } }, { attr: { width: 1000 * D.h2[6] }, duration: 1.4, ease: "power2.inOut" }, F[3] + 0.4);

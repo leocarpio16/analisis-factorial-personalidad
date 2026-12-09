@@ -5,11 +5,11 @@
     #e03-formula-in { display: inline-block; padding: 14px 30px; background: rgba(255, 255, 255, 0.88); font-size: 38px; }
   </style>
 
-  <div id="root" data-composition-id="e03" data-width="1920" data-height="1080" data-start="0" data-duration="31.546">
+  <div id="root" data-composition-id="e03" data-width="1920" data-height="1080" data-start="0.000" data-duration="30.859">
     <canvas id="e03-canvas" width="1920" height="1080" data-layout-ignore></canvas>
-    <div id="e03-kw" class="af-clave af-serif clip" data-start="15.9" data-duration="9.4"><div id="e03-kw-in">factor latente</div></div>
-    <div id="e03-formula" class="af-mono clip" data-start="17.7" data-duration="13.846"><div id="e03-formula-in">respuesta = carga × factor común + parte propia</div></div>
-    <div id="e03-fin" class="af-clave af-serif clip" data-start="25.2" data-duration="6.346"><div id="e03-fin-in">el factor hace a las preguntas</div></div>
+    <div id="e03-kw" class="af-clave af-serif clip" data-start="14.383" data-duration="10.093"><div id="e03-kw-in">factor latente</div></div>
+    <div id="e03-formula" class="af-mono clip" data-start="16.004" data-duration="14.854"><div id="e03-formula-in">respuesta = carga × factor común + parte propia</div></div>
+    <div id="e03-fin" class="af-clave af-serif clip" data-start="24.367" data-duration="6.492"><div id="e03-fin-in">el factor hace a las preguntas</div></div>
   </div>
 
   <script>
@@ -50,7 +50,7 @@
 
       const tl = gsap.timeline({ paused: true });
       tl.fromTo("#e03-kw-in", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.5, ease: "power2.out" }, A.clave("E03", "factor latente") - 0.1);
-      tl.to("#e03-kw-in", { opacity: 0, duration: 0.3 }, 24.95);
+      tl.to("#e03-kw-in", { opacity: 0, duration: 0.3 }, F[5] - 0.32);
       tl.fromTo("#e03-formula-in", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.5, ease: "power2.out" }, F[4]);
       tl.fromTo("#e03-fin-in", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.5, ease: "power2.out" }, F[5] + 2.2);
       window.__timelines[ID] = tl;

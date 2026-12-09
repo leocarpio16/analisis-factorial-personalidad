@@ -1,9 +1,12 @@
 """Escribe assets/datos.js (tiempos de la voz + resultados del análisis) para las escenas de HyperFrames.
 
-Uso: python video/hf/generar_datos.py   (desde la raíz del repo, con el .venv activo)
+Uso: python video/hf/generar_datos.py [--audio video/audio_bella]   (desde la raíz del repo, con el .venv activo)
+Copia también las voces Ennn.mp3 de esa carpeta a assets/.
 """
 
+import argparse
 import json
+import shutil
 import sys
 from pathlib import Path
 
@@ -16,7 +19,12 @@ RAIZ = VIDEO.parent
 PROC = RAIZ / "data" / "processed"
 
 # Misma línea de tiempo que la versión Manim (video/comun.py), sin importar Manim.
-TIEMPOS = json.loads((VIDEO / "audio" / "tiempos.json").read_text())
+ap = argparse.ArgumentParser()
+ap.add_argument("--audio", type=Path, default=VIDEO / "audio_bella")
+AUDIO = ap.parse_args().audio
+TIEMPOS = json.loads((AUDIO / "tiempos.json").read_text())
+for mp3 in sorted(AUDIO.glob("E*.mp3")):
+    shutil.copy(mp3, HF / "assets" / mp3.name)
 TOTAL, CARATULA, ENTRADA = 480.0, 4.0, 0.45
 ESCENAS = [e for e in TIEMPOS if e != "E00"]
 holgura = (TOTAL - CARATULA - sum(TIEMPOS[e]["voz"] for e in ESCENAS) - ENTRADA * len(ESCENAS)) / len(ESCENAS)

@@ -30,3 +30,4 @@ video/cola.txt
 video/hf/renders/
 video/hf/.hyperframes/
 video/final/*_preview.mp4
+.env

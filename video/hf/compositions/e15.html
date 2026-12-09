@@ -9,12 +9,12 @@
     #e15-cred { position: absolute; left: 0; right: 0; bottom: 50px; text-align: center; font-size: 28px; line-height: 1.5; }
   </style>
 
-  <div id="root" data-composition-id="e15" data-width="1920" data-height="1080" data-start="0" data-duration="11.794">
+  <div id="root" data-composition-id="e15" data-width="1920" data-height="1080" data-start="0.000" data-duration="12.059">
     <canvas id="e15-canvas" width="1920" height="1080" data-layout-ignore></canvas>
-    <div id="e15-cinco" class="af-dato clip" data-start="1.2" data-duration="5.2"><div id="e15-cinco-in"><div class="af-num">5</div><div class="af-mono">rasgos · de 50 preguntas y 42,722 personas</div></div></div>
-    <div id="e15-tag" class="e15-tag clip" data-start="8.5" data-duration="3.294"><div id="e15-tag-in"><div class="af-num">4</div><div class="af-mono">una sola respuesta</div></div></div>
-    <div id="e15-cred" class="af-mono af-gris clip" data-start="5.6" data-duration="6.194"><div id="e15-cred-in">Datos: Open Psychometrics · SAPA-Project (Condon y Revelle, 2015)<br />github.com/leocarpio16/analisis-factorial-personalidad</div></div>
-    <div id="e15-negro" class="clip" data-start="0" data-duration="1.2"></div>
+    <div id="e15-cinco" class="af-dato clip" data-start="1.161" data-duration="5.494"><div id="e15-cinco-in"><div class="af-num">5</div><div class="af-mono">rasgos · de 50 preguntas y 42,722 personas</div></div></div>
+    <div id="e15-tag" class="e15-tag clip" data-start="8.638" data-duration="3.420"><div id="e15-tag-in"><div class="af-num">4</div><div class="af-mono">una sola respuesta</div></div></div>
+    <div id="e15-cred" class="af-mono af-gris clip" data-start="5.899" data-duration="6.159"><div id="e15-cred-in">Datos: Open Psychometrics · SAPA-Project (Condon y Revelle, 2015)<br />github.com/leocarpio16/analisis-factorial-personalidad</div></div>
+    <div id="e15-negro" class="clip" data-start="0.000" data-duration="1.161"></div>
   </div>
 
   <script>
@@ -61,7 +61,7 @@
       tl.fromTo("#e15-cinco-in", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.5, ease: "power2.out" }, 1.25);
       tl.to("#e15-cinco-in", { opacity: 0, duration: 0.4 }, F[1] + 0.9);
       tl.fromTo("#e15-tag-in", { opacity: 0, x: -10 }, { opacity: 1, x: 0, duration: 0.4, ease: "power2.out" }, F[2] + 0.5);
-      tl.fromTo("#e15-cred-in", { opacity: 0 }, { opacity: 1, duration: 0.5 }, 5.65);
+      tl.fromTo("#e15-cred-in", { opacity: 0 }, { opacity: 1, duration: 0.5 }, F[1] + 0.4);
       window.__timelines[ID] = tl;
     })();
   </script>

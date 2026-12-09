@@ -4,18 +4,18 @@
     .e02-lbl { position: absolute; left: 0; top: 0; font-size: 28px; color: #111; white-space: nowrap; will-change: transform; }
   </style>
 
-  <div id="root" data-composition-id="e02" data-width="1920" data-height="1080" data-start="0" data-duration="27.826">
+  <div id="root" data-composition-id="e02" data-width="1920" data-height="1080" data-start="0.000" data-duration="26.859">
     <canvas id="e02-canvas" width="1920" height="1080" data-layout-ignore></canvas>
 
-    <div id="e02-lbl-a" class="e02-lbl af-mono clip" data-start="6.4" data-duration="11.6"><div id="e02-lbl-a-in">soy el alma de la fiesta</div></div>
-    <div id="e02-lbl-b" class="e02-lbl af-mono clip" data-start="6.4" data-duration="11.6"><div id="e02-lbl-b-in">hablo con mucha gente en las fiestas</div></div>
+    <div id="e02-lbl-a" class="e02-lbl af-mono clip" data-start="5.809" data-duration="11.056"><div id="e02-lbl-a-in">soy el alma de la fiesta</div></div>
+    <div id="e02-lbl-b" class="e02-lbl af-mono clip" data-start="5.809" data-duration="11.056"><div id="e02-lbl-b-in">hablo con mucha gente en las fiestas</div></div>
 
-    <div id="e02-n1" class="af-dato clip" data-start="4.2" data-duration="10.4"><div id="e02-n1-in"><div class="af-num">50</div><div class="af-mono">preguntas</div></div></div>
-    <div id="e02-n2" class="af-dato clip" data-start="14.6" data-duration="3.9"><div id="e02-n2-in"><div class="af-num">0.59</div><div class="af-mono">r · E1 con E7</div></div></div>
-    <div id="e02-n3" class="af-dato clip" data-start="18.4" data-duration="5.0"><div id="e02-n3-in"><div class="af-num">1,225</div><div class="af-mono">parejas</div></div></div>
-    <div id="e02-n4" class="af-dato clip" data-start="23.5" data-duration="4.326"><div id="e02-n4-in"><div class="af-num">0.35</div><div class="af-mono">r promedio · mismo rasgo</div></div></div>
+    <div id="e02-n1" class="af-dato clip" data-start="4.038" data-duration="10.186"><div id="e02-n1-in"><div class="af-num">50</div><div class="af-mono">preguntas</div></div></div>
+    <div id="e02-n2" class="af-dato clip" data-start="14.225" data-duration="3.071"><div id="e02-n2-in"><div class="af-num">0.59</div><div class="af-mono">r · E1 con E7</div></div></div>
+    <div id="e02-n3" class="af-dato clip" data-start="17.199" data-duration="4.936"><div id="e02-n3-in"><div class="af-num">1,225</div><div class="af-mono">parejas</div></div></div>
+    <div id="e02-n4" class="af-dato clip" data-start="22.241" data-duration="4.618"><div id="e02-n4-in"><div class="af-num">0.35</div><div class="af-mono">r promedio · mismo rasgo</div></div></div>
 
-    <div id="e02-kw" class="af-clave af-serif clip" data-start="16.8" data-duration="1.7"><div id="e02-kw-in">correlación</div></div>
+    <div id="e02-kw" class="af-clave af-serif clip" data-start="15.887" data-duration="1.409"><div id="e02-kw-in">correlación</div></div>
   </div>
 
   <script>
@@ -114,18 +114,18 @@
 
       const tl = gsap.timeline({ paused: true });
       const aparece = (s, at) => tl.fromTo(s, { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.45, ease: "power2.out" }, at);
-      aparece("#e02-n1-in", 4.25);
-      tl.to("#e02-n1-in", { opacity: 0, duration: 0.3 }, 14.3);
-      aparece("#e02-n2-in", 14.65);
-      tl.to("#e02-n2-in", { opacity: 0, duration: 0.3 }, 18.2);
-      aparece("#e02-n3-in", 18.45);
-      tl.to("#e02-n3-in", { opacity: 0, duration: 0.3 }, 23.15);
-      aparece("#e02-n4-in", 23.55);
-      tl.fromTo("#e02-lbl-a-in", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 6.5);
-      tl.fromTo("#e02-lbl-b-in", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 6.7);
-      tl.to(["#e02-lbl-a-in", "#e02-lbl-b-in"], { opacity: 0, duration: 0.4 }, 17.6);
-      tl.fromTo("#e02-kw-in", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.5, ease: "power2.out" }, 16.85);
-      tl.to("#e02-kw-in", { opacity: 0, duration: 0.3 }, 18.15);
+      aparece("#e02-n1-in", F[1] - 0.05);
+      tl.to("#e02-n1-in", { opacity: 0, duration: 0.3 }, F[3] - 0.12);
+      aparece("#e02-n2-in", F[3] + 0.23);
+      tl.to("#e02-n2-in", { opacity: 0, duration: 0.3 }, F[4] - 0.17);
+      aparece("#e02-n3-in", F[4] + 0.08);
+      tl.to("#e02-n3-in", { opacity: 0, duration: 0.3 }, F[5] + 0.69);
+      aparece("#e02-n4-in", F[5] + 1.09);
+      tl.fromTo("#e02-lbl-a-in", { opacity: 0 }, { opacity: 1, duration: 0.4 }, F[2]);
+      tl.fromTo("#e02-lbl-b-in", { opacity: 0 }, { opacity: 1, duration: 0.4 }, F[2] + 0.2);
+      tl.to(["#e02-lbl-a-in", "#e02-lbl-b-in"], { opacity: 0, duration: 0.4 }, F[4] - 0.77);
+      tl.fromTo("#e02-kw-in", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.5, ease: "power2.out" }, A.clave("E02", "correlación") - 0.06);
+      tl.to("#e02-kw-in", { opacity: 0, duration: 0.3 }, F[4] - 0.22);
       window.__timelines[ID] = tl;
     })();
   </script>

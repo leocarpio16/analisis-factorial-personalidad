@@ -109,41 +109,41 @@
     }
   </style>
 
-  <div id="root" data-composition-id="intro" data-width="1920" data-height="1080" data-start="0" data-duration="33.218">
+  <div id="root" data-composition-id="intro" data-width="1920" data-height="1080" data-start="0.000" data-duration="32.299">
     <canvas id="intro-canvas" width="1920" height="1080" data-layout-ignore></canvas>
 
-    <div id="intro-cover" class="clip" data-start="0" data-duration="3.9">
+    <div id="intro-cover" class="clip" data-start="0.000" data-duration="3.900">
       <div id="intro-cover-inner">
         <div id="intro-cover-top" class="intro-mono">UNIVERSIDAD NACIONAL AUTÓNOMA DE MÉXICO · FES ACATLÁN</div>
         <div id="intro-cover-title" class="intro-serif">Análisis factorial exploratorio<br />de la personalidad</div>
         <div id="intro-cover-data" class="intro-mono">Open Psychometrics · SAPA-Project</div>
       </div>
     </div>
-    <div id="intro-cover-foot" class="clip intro-mono" data-start="0" data-duration="3.9">
+    <div id="intro-cover-foot" class="clip intro-mono" data-start="0.000" data-duration="3.900">
       Leo Yahir Carpio Angeles · Prof. Mahil Herrera Maldonado · diciembre 2026
     </div>
 
-    <div id="intro-q1" class="clip intro-q intro-mono" data-start="4.55" data-duration="5.7">¿Eres el alma de la fiesta?</div>
-    <div id="intro-q2" class="clip intro-q intro-mono" data-start="10.28" data-duration="3.46">¿Inicias conversaciones?</div>
-    <div id="intro-q3" class="clip intro-q intro-mono" data-start="13.74" data-duration="8.9">¿Te molesta ser el centro de atención?</div>
+    <div id="intro-q1" class="clip intro-q intro-mono" data-start="4.453" data-duration="5.170">¿Eres el alma de la fiesta?</div>
+    <div id="intro-q2" class="clip intro-q intro-mono" data-start="9.650" data-duration="3.122">¿Inicias conversaciones?</div>
+    <div id="intro-q3" class="clip intro-q intro-mono" data-start="12.773" data-duration="8.843">¿Te molesta ser el centro de atención?</div>
 
-    <div id="intro-tag1" class="intro-tag clip" data-start="6.0" data-duration="16.6"><div id="intro-tag1-in"><div class="intro-num">4</div><div class="intro-mono">respuesta</div></div></div>
-    <div id="intro-tag2" class="intro-tag clip" data-start="11.6" data-duration="11.0"><div id="intro-tag2-in"><div class="intro-num">4</div><div class="intro-mono">respuesta</div></div></div>
-    <div id="intro-tag3" class="intro-tag clip" data-start="15.1" data-duration="7.5"><div id="intro-tag3-in"><div class="intro-num">5</div><div class="intro-mono">respuesta</div></div></div>
+    <div id="intro-tag1" class="intro-tag clip" data-start="5.768" data-duration="15.808"><div id="intro-tag1-in"><div class="intro-num">4</div><div class="intro-mono">respuesta</div></div></div>
+    <div id="intro-tag2" class="intro-tag clip" data-start="10.841" data-duration="10.735"><div id="intro-tag2-in"><div class="intro-num">4</div><div class="intro-mono">respuesta</div></div></div>
+    <div id="intro-tag3" class="intro-tag clip" data-start="14.129" data-duration="7.447"><div id="intro-tag3-in"><div class="intro-num">5</div><div class="intro-mono">respuesta</div></div></div>
 
-    <div id="intro-lbl1" class="intro-lbl intro-mono clip" data-start="4.55" data-duration="22.4">pregunta 1</div>
-    <div id="intro-lbl2" class="intro-lbl intro-mono clip" data-start="10.28" data-duration="16.7">pregunta 2</div>
-    <div id="intro-lbl3" class="intro-lbl intro-mono clip" data-start="13.74" data-duration="13.2">pregunta 3</div>
+    <div id="intro-lbl1" class="intro-lbl intro-mono clip" data-start="4.453" data-duration="20.991">pregunta 1</div>
+    <div id="intro-lbl2" class="intro-lbl intro-mono clip" data-start="9.650" data-duration="15.820">pregunta 2</div>
+    <div id="intro-lbl3" class="intro-lbl intro-mono clip" data-start="12.773" data-duration="12.663">pregunta 3</div>
 
-    <div id="intro-crowd-num" class="clip" data-start="29.4" data-duration="3.8"><div id="intro-crowd-in"><div class="intro-num">42,722</div><div class="intro-mono">personas</div></div></div>
+    <div id="intro-crowd-num" class="clip" data-start="28.055" data-duration="4.224"><div id="intro-crowd-in"><div class="intro-num">42,722</div><div class="intro-mono">personas</div></div></div>
   </div>
 
   <script>
     (function () {
       // ------------------------------------------------------------ tiempos (segundos de esta escena)
       const T0 = 4.0 + 0.45;                       // la voz de E01 empieza aquí
-      const F = [0.1, 5.83, 9.29, 12.9, 18.22, 23.0].map((x) => T0 + x);
-      const DUR = 33.218;
+      const F = AFT.frases.E01.map((x) => T0 + x);
+      const DUR = AFT.inicio.E01 + AFT.dur.E01;
       const XS = [-3.4, 0, 3.4], VAL = [4, 4, 5], U = 0.62, R = 0.42;
       const DROP = [F[0] + 0.6, F[1] + 0.5, F[2] + 0.6];
 
@@ -322,7 +322,7 @@
         tl.fromTo(s, { opacity: 0 }, { opacity: 1, duration: 0.4 }, F[i]);
         tl.to(s, { opacity: 0, duration: 0.4 }, F[5]);
       });
-      tl.fromTo("#intro-crowd-in", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.5, ease: "power2.out" }, 29.45);
+      tl.fromTo("#intro-crowd-in", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.5, ease: "power2.out" }, F[5] + 2.0);
       window.__timelines["intro"] = tl;
     })();
   </script>
